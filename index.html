@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ontdek lokale afhaalzaken, bekijk hun menu en leer hoe Pakjehap werkt voor klanten en zaakvoerders.">
+  <meta name="theme-color" content="#16352b">
+  <title>Pakjehap — Lokaal lekker afhalen</title>
+  <link rel="icon" href="/web-assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/site.js"></script>
+</head>
+<body id="boven">
+  <a class="skip" href="#hoofdinhoud">Naar de inhoud</a>
+  <header class="top">
+    <nav aria-label="Hoofdnavigatie" class="shell navigation">
+      <a class="brand" href="#boven"><img src="/web-assets/mark.png" width="42" height="42" alt="">Pakjehap</a>
+      <div class="nav-links">
+        <a href="#zaken">Afhaalzaken</a>
+        <a class="nav-how" href="#hoe">Hoe werkt het?</a>
+        <a href="#demo">Demo</a>
+      </div>
+      <a class="nav-owner" href="#zaakvoerders">Voor zaakvoerders</a>
+    </nav>
+  </header>
+
+  <main id="hoofdinhoud">
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Afhalen bij lokale zaken</p>
+        <h1 id="title">Lokaal lekker,<br><em>zo opgehaald.</em></h1>
+        <p class="hero-intro">Van je vaste broodje tot lunch voor het hele team. Ontdek wat er in de buurt op de kaart staat.</p>
+        <div class="actions">
+          <a class="button primary" href="#zaken">Bekijk afhaalzaken</a>
+          <a class="button subtle" href="#hoe">Zo werkt het</a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="/web-assets/cover.jpg" width="1200" height="675" alt="Vers belegd broodje met sla en tomaat op bakpapier" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="catalogue shell" id="zaken" aria-labelledby="zaken-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Afhaalzaken</p>
+          <h2 id="zaken-title">Wat mag het zijn?</h2>
+        </div>
+        <label class="shop-select" hidden>Zaak <select id="shop" aria-label="Kies een afhaalzaak"></select></label>
+      </div>
+      <article class="shop-card" id="shop-card" hidden>
+        <div class="shop-body">
+          <div class="shop-title">
+            <img id="shop-logo" alt="" width="80" height="60" hidden>
+            <div><h3 id="shop-name"></h3><p id="shop-address"></p></div>
+          </div>
+          <p id="shop-description" hidden></p>
+          <p id="pickup-instructions" hidden></p>
+          <div class="shop-meta">
+            <details id="shop-hours" hidden><summary>Openingsuren</summary><dl id="hours"></dl></details>
+            <a id="shop-phone" hidden>Bellen</a>
+            <a id="shop-email" hidden>Mailen</a>
+            <a id="shop-website" rel="noopener" hidden>Website van de zaak</a>
+          </div>
+        </div>
+        <img id="shop-cover" class="shop-cover" alt="" width="480" height="220" hidden>
+      </article>
+      <div class="catalogue-tools" id="catalogue-tools" hidden>
+        <div id="categories" class="categories" aria-label="Productcategorieën"></div>
+        <label class="search-label"><span class="sr-only">Zoek een gerecht</span><input id="search" type="search" placeholder="Zoek een gerecht" autocomplete="off"></label>
+      </div>
+      <p id="catalogue-status" class="status" role="status">We laden de afhaalzaken…</p>
+      <ul id="products" class="product-grid"></ul>
+      <div class="more"><button class="button subtle" id="show-more" type="button" hidden>Toon meer gerechten</button></div>
+      <noscript><p>Schakel JavaScript in om het menu te bekijken.</p></noscript>
+    </section>
+
+    <section class="steps shell" id="hoe" aria-labelledby="hoe-title">
+      <div>
+        <p class="eyebrow">Van menu naar afhaling</p>
+        <h2 id="hoe-title">Zo werkt Pakjehap</h2>
+      </div>
+      <ol>
+        <li><h3>Kies je zaak</h3><p>Bekijk de kaart, de openingsuren en het afhaaladres.</p></li>
+        <li><h3>Bestel in de app</h3><p>Maak je keuze, geef aan wat je graag weglaat en kies een afhaalmoment.</p></li>
+        <li><h3>Haal op je naam af</h3><p>Volg je bestelling. Zodra ze klaarstaat, haal je ze op en betaal je bij de zaak.</p></li>
+      </ol>
+    </section>
+
+    <section class="owner shell" id="zaakvoerders" aria-labelledby="owner-title">
+      <div class="owner-copy">
+        <p class="eyebrow">Voor zaakvoerders</p>
+        <h2 id="owner-title">Jouw zaak.<br><em>Jouw webshop.</em></h2>
+        <p>Beheer je menu, prijzen, foto’s en afhaalmomenten via je pc of de app. Je team volgt bestellingen in dezelfde omgeving.</p>
+        <a id="owner-link" class="button light" href="/portal" hidden>Naar het eigenaarsportaal</a>
+        <a class="button owner-demo-link" href="#demo">Probeer de eigenaarsdemo</a>
+        <p class="owner-preview" id="owner-preview" hidden>Dit is een voorvertoning. Het portaal opent zodra de beheeromgeving gekoppeld is.</p>
+      </div>
+      <div class="owner-tools">
+        <article><h3>Menu en prijzen</h3><p>Werk productinformatie en foto’s bij en markeer uitverkochte gerechten.</p></article>
+        <article><h3>Afhalen en planning</h3><p>Pas je afhaalgegevens aan en beheer wanneer klanten kunnen bestellen.</p></article>
+        <article><h3>Bestellingen</h3><p>Volg wat binnenkomt en laat klanten weten wanneer hun bestelling klaar is.</p></article>
+      </div>
+    </section>
+    <section class="demo shell" id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Demo</p>
+          <h2 id="demo-title">Probeer Pakjehap</h2>
+        </div>
+      </div>
+      <p class="demo-intro">Test als klant of zaakvoerder met voorbeeldgegevens. Je kan een testbestelling plaatsen en die daarna als zaakvoerder opvolgen.</p>
+      <div class="demo-roles" aria-label="Open een demo">
+        <button type="button" class="button subtle" data-demo-role="customer" aria-pressed="false" aria-controls="demo-customer">Open klantendemo</button>
+        <button type="button" class="button subtle" data-demo-role="owner" aria-pressed="false" aria-controls="demo-owner">Open eigenaarsdemo</button>
+      </div>
+      <p id="demo-feedback" class="demo-feedback" role="status" aria-atomic="true"></p>
+      <noscript><p>Schakel JavaScript in om de demo te starten.</p></noscript>
+
+      <div id="demo-customer" class="demo-panel" hidden>
+        <div class="demo-panel-head">
+          <div><p class="eyebrow">Klantendemo</p><h3 tabindex="-1">Broodjesbar De Hoek</h3></div>
+          <p>Afhalen op naam van <strong>Alex Demo</strong></p>
+        </div>
+        <div class="demo-columns">
+          <form id="demo-cart" class="demo-card">
+            <h4>Stel je bestelling samen</h4>
+            <label for="demo-product">Broodje</label>
+            <select id="demo-product" name="product" required></select>
+            <div class="demo-choices">
+              <label for="demo-quantity">Aantal <input id="demo-quantity" name="quantity" type="number" min="1" max="10" value="1" required></label>
+              <label class="demo-check"><input name="omitTomato" type="checkbox"> Zonder tomaat</label>
+            </div>
+            <label for="demo-pickup">Afhaalmoment</label>
+            <select id="demo-pickup" name="pickup" required></select>
+            <div class="demo-submit"><strong id="demo-total"></strong><button type="submit" class="button primary">Plaats testbestelling</button></div>
+            <p id="demo-no-products" hidden>De demozaak heeft nu geen beschikbare gerechten.</p>
+          </form>
+          <section class="demo-card" aria-labelledby="demo-tracking-title">
+            <h4 id="demo-tracking-title">Volg je bestelling</h4>
+            <div id="demo-tracking"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="demo-owner" class="demo-panel" hidden>
+        <div class="demo-panel-head">
+          <div><p class="eyebrow">Eigenaarsdemo</p><h3 tabindex="-1">Broodjesbar De Hoek</h3></div>
+          <p>Jouw demozaak</p>
+        </div>
+        <div class="demo-columns">
+          <form id="demo-menu" class="demo-card">
+            <h4>Pas je menu aan</h4>
+            <label for="demo-menu-product">Broodje</label>
+            <select id="demo-menu-product" name="product" required></select>
+            <label for="demo-menu-price">Prijs in euro</label>
+            <input id="demo-menu-price" name="price" type="number" min="0.01" max="99.99" step="0.01" required>
+            <label class="demo-check"><input name="available" type="checkbox"> Beschikbaar voor afhaling</label>
+            <button type="submit" class="button primary">Bewaar demomenu</button>
+          </form>
+          <section class="demo-card" aria-labelledby="demo-queue-title">
+            <h4 id="demo-queue-title">Testbestellingen</h4>
+            <div id="demo-queue"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a class="brand" href="#boven"><img src="/web-assets/mark.png" width="36" height="36" alt="">Pakjehap</a>
+    <a href="#zaken">Afhaalzaken</a><a href="#zaakvoerders">Voor zaakvoerders</a><a href="#demo">Demo</a>
+  </footer>
+
+  <dialog id="product-dialog" aria-labelledby="detail-name">
+    <form method="dialog"><button class="close" type="submit" aria-label="Productdetail sluiten">×</button></form>
+    <img id="detail-image" alt="" hidden>
+    <div class="detail-copy">
+      <p class="eyebrow" id="detail-category"></p>
+      <h2 id="detail-name"></h2>
+      <p class="price" id="detail-price"></p>
+      <p id="detail-description" hidden></p>
+      <p id="detail-availability" hidden>Dit product is momenteel niet beschikbaar.</p>
+    </div>
+  </dialog>
+</body>
+</html>
