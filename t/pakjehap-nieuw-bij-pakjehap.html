@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="nl-BE">
+<!--
+  PAKJEHAP · /nieuw-bij-pakjehap/ (losse demopagina met motion)
+  - Volledige pagina in één bestand: open hem gewoon in je browser.
+  - Foto's en logo komen van pakjehap.com. Lettertypes van Google Fonts.
+  - Alles is demo: er wordt niets besteld of betaald. Betalen gebeurt online.
+  - De links tussen de drie pagina's werken ook als je ze los opent (bestanden in dezelfde map).
+  - Bij "minder beweging" (prefers-reduced-motion) staat de beweging uit.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24131f">
+<title>Pakjehap · Nieuw bij Pakjehap</title>
+<meta name="description" content="Bestel bij een afhaalzaak in je buurt en haal je eten op het gekozen uur af. Op de website of in de app.">
+<link rel="icon" href="https://pakjehap.com/web-assets/samen-aan-tafel/web-assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #24131f; --plum: #361729; --plum-2: #532140; --gold: #f3b856; --gold-2: #e0973e; --gold-soft: #fde7c2;
+  --cream: #fff4e9; --paper: #fff9f1; --sand: #f7ead8; --lilac: #f3e3ee; --muted: #6e5b67; --line: #ebdccb; --ok: #2f7a4b;
+  --out: cubic-bezier(0, 0, .3, 1); --std: cubic-bezier(.2, 0, .38, .9); --back: cubic-bezier(.34, 1.56, .64, 1);
+  --shell: min(75rem, calc(100% - clamp(2rem, 7vw, 6rem)));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; letter-spacing: -.035em; line-height: 1.02; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 850; }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 820; }
+h3 { font-size: 1.05rem; font-weight: 750; letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; border-radius: .45rem; }
+[tabindex="-1"]:focus { outline: none; }
+.shell { width: var(--shell); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1rem; background: var(--ink); color: var(--cream); border-radius: .6rem; }
+.skip:focus { top: 1rem; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.masthead { position: sticky; top: 0; z-index: 40; background: rgba(255, 249, 241, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: box-shadow .45s var(--out), border-color .45s; }
+.masthead.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -24px rgba(36, 19, 31, .6); }
+.masthead-inner { display: flex; align-items: center; gap: 1rem; min-height: 68px; }
+.brand { position: relative; display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; min-height: 44px; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; }
+.brand span { font: 900 1.3rem/1 "Nunito", system-ui, sans-serif; letter-spacing: -.02em; }
+.brand small { font: inherit; color: var(--plum-2); opacity: .7; }
+.nav { display: flex; gap: .2rem; margin-left: auto; }
+.nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; font-weight: 650; font-size: .93rem; text-decoration: none; }
+.nav a::after { content: ""; position: absolute; left: .7rem; right: .7rem; bottom: 9px; height: 2px; border-radius: 2px; background: var(--gold-2); transform: scaleX(0); transform-origin: left; transition: transform .2s var(--std); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Knoppen */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; padding: .6rem 1.1rem; border-radius: 999px; border: 1.5px solid transparent; background: transparent; cursor: pointer; font-weight: 720; font-size: .95rem; text-decoration: none; white-space: nowrap; transition: transform .18s var(--out), background-color .2s, box-shadow .2s, border-color .2s, color .2s, opacity .2s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 10px 22px -14px rgba(224, 151, 62, .9); }
+.btn-gold:hover:not(:disabled) { background: #f7c56f; }
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn-line { border-color: var(--line); background: #fff; color: var(--ink); }
+.btn-line:hover:not(:disabled) { border-color: var(--ink); }
+.btn-full { width: 100%; }
+.btn-sm { min-height: 40px; padding: .4rem .85rem; font-size: .88rem; }
+.link { background: none; border: 0; padding: .3rem 0; min-height: 44px; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold-2); }
+
+/* Kaarten en velden */
+.card { background: #fff; border: 1px solid var(--line); border-radius: 1.35rem; padding: clamp(1rem, 2.4vw, 1.5rem); }
+.card-gold { background: linear-gradient(160deg, #fdeccb, #f8dca3); border-color: #efd196; }
+.card-lilac { background: var(--lilac); border-color: #e7cfe0; }
+.field { display: grid; gap: .35rem; }
+.field label, .label { font-weight: 700; font-size: .9rem; }
+.input { width: 100%; min-height: 48px; padding: .6rem .8rem; border: 1.5px solid var(--line); border-radius: .8rem; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.input:focus { outline: none; border-color: var(--plum-2); box-shadow: 0 0 0 4px rgba(83, 33, 64, .12); }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { min-height: 42px; padding: .4rem .95rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; transition: background-color .25s var(--out), color .25s, border-color .25s, transform .2s var(--back); }
+.chip:hover { transform: translateY(-2px); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--plum-2); border-color: var(--plum-2); color: #fff; }
+.option { position: relative; display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: 1rem; background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s, transform .25s var(--out), box-shadow .25s var(--out); }
+.option:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -22px rgba(36, 19, 31, .6); }
+.option input { width: 18px; height: 18px; accent-color: var(--plum-2); flex: none; }
+.option:has(input:checked) { border-color: var(--plum-2); background: var(--lilac); animation: pick .4s var(--back); }
+.option:has(input:disabled) { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.option img { width: 48px; height: 48px; border-radius: .7rem; object-fit: cover; }
+.option b { display: block; }
+.option small { color: var(--muted); }
+@keyframes pick { 40% { transform: scale(1.03); } }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.total { padding-top: .8rem; border-top: 1px dashed #d8c6b2; font-weight: 800; }
+.total b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.note { font-size: .88rem; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 99px; background: var(--lilac); color: var(--plum-2); font-size: .78rem; font-weight: 800; }
+
+/* Toast en dialoog */
+.toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 90; max-width: 22rem; padding: .85rem 1.1rem; border-radius: 1rem; background: var(--ink); color: var(--cream); font-weight: 650; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .7); opacity: 0; transform: translateY(20px) scale(.96); transition: opacity .3s var(--out), transform .45s var(--back); pointer-events: none; }
+.toast.is-on { opacity: 1; transform: none; }
+dialog { width: min(30rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: 1.4rem; background: #fff; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(36, 19, 31, .6); }
+dialog::backdrop { background: rgba(36, 19, 31, .45); backdrop-filter: blur(3px); }
+.motion dialog[open] { animation: sheet .45s var(--back) both; }
+.motion dialog[open]::backdrop { animation: fade .3s ease both; }
+@keyframes sheet { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+@keyframes fade { from { opacity: 0; } }
+.dlg { padding: 1.3rem; display: grid; gap: 1rem; }
+.dlg-grip { width: 42px; height: 4px; border-radius: 4px; background: var(--line); margin: -.4rem auto 0; }
+.x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--sand); cursor: pointer; font-size: 1.2rem; }
+
+/* Motion */
+.motion .enter { animation: up .55s var(--out) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.motion .title-in { animation: titlein .7s var(--out) both; }
+.motion .bump { animation: bump .45s var(--back); }
+.motion .pop { animation: popin .5s var(--back) both; }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes titlein { from { opacity: 0; transform: translateY(.3em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
+@keyframes bump { 40% { transform: scale(1.14); } }
+@keyframes popin { from { opacity: 0; transform: translateY(-6px) scale(.94); } }
+.brand img.biting { animation: squash .9s both; }
+@keyframes squash { 0% { transform: scale(1); } 9% { transform: scale(.9) rotate(-5deg); } 15% { transform: scale(1.07) rotate(2deg); } 40% { transform: scale(.98) rotate(-1deg); } 100% { transform: none; } }
+.crumb { position: absolute; width: 5px; height: 5px; border-radius: 40%; background: var(--gold); pointer-events: none; z-index: 60; animation: crumb .7s var(--out) forwards; }
+@keyframes crumb { to { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; } }
+.fly { position: fixed; left: 0; top: 0; z-index: 99; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #fff, 0 8px 16px -6px rgba(36, 19, 31, .6); pointer-events: none; }
+
+/* Footer */
+.foot { margin-top: 4rem; padding: 1.6rem 0 6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+@media (max-width: 760px) {
+  .nav a { padding: 0 .45rem; font-size: .86rem; }
+  .brand small { display: none; }
+}
+@media (max-width: 520px) {
+  .nav a:not(:last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .fly, .crumb { display: none !important; }
+}
+
+/* ===== Deze pagina ===== */
+
+.hero { margin: 0 clamp(.5rem, 1.5vw, 1.25rem); border-radius: 0 0 1.8rem 1.8rem; color: var(--cream);
+  background: radial-gradient(50rem 28rem at 80% 10%, rgba(243, 184, 86, .16), transparent 60%), radial-gradient(40rem 30rem at 0% 100%, rgba(83, 33, 64, .9), transparent 70%), linear-gradient(160deg, var(--plum), var(--ink) 70%); }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2.8rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 4.5rem); }
+.eyebrow { color: var(--gold); font-weight: 750; margin-bottom: .9rem; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p.lead { margin-top: 1.2rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: rgba(255, 244, 233, .82); max-width: 40ch; }
+.hero .acts { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
+.btn-ghost-light { color: var(--cream); border-color: rgba(255, 244, 233, .35); }
+.btn-ghost-light:hover { background: rgba(255, 244, 233, .1); }
+.vid { justify-self: center; width: min(300px, 74vw); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255, 244, 233, .14), 0 50px 80px -40px rgba(0, 0, 0, .85), 0 0 120px -30px rgba(243, 184, 86, .35); transform: rotate(2deg); transition: transform .6s var(--out); }
+.vid:hover { transform: rotate(0); }
+.vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.6rem; color: rgba(255, 244, 233, .8); font-weight: 600; font-size: .92rem; }
+.facts span::before { content: "✓"; color: var(--gold); font-weight: 900; margin-right: .4rem; }
+
+.sec { margin-top: clamp(4rem, 8vw, 6.5rem); }
+.sec-head { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); max-width: 46rem; }
+.sec-head .eyebrow { color: var(--plum-2); }
+.sec-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.sec-head p { margin-top: .8rem; color: var(--muted); font-size: 1.05rem; }
+
+.motion .reveal:not(.seen) { opacity: 0; }
+/* Stappen */
+.steps { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
+.step-tabs { display: grid; gap: .6rem; }
+.step-tab { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: .9rem; align-items: start; padding: 1rem 1.1rem; text-align: left; border: 1.5px solid var(--line); border-radius: 1.2rem; background: #fff; cursor: pointer; overflow: hidden; transition: border-color .3s, background-color .3s, transform .3s var(--out); }
+.step-tab:hover { transform: translateX(4px); }
+.step-tab .n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sand); font: 900 1.2rem/1 "Nunito", sans-serif; transition: background-color .3s, transform .45s var(--back); }
+.step-tab b { display: block; font-size: 1.1rem; letter-spacing: -.02em; }
+.step-tab p { color: var(--muted); font-size: .92rem; margin-top: .2rem; }
+.step-tab[aria-selected="true"] { border-color: var(--plum-2); background: var(--lilac); }
+.step-tab[aria-selected="true"] .n { background: var(--gold); transform: scale(1.08); }
+.step-tab .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--gold-2); transform-origin: left; transform: scaleX(0); }
+.step-tab[aria-selected="true"] .bar { animation: fill var(--dur, 6s) linear forwards; }
+.paused .step-tab .bar { animation-play-state: paused; }
+@keyframes fill { to { transform: scaleX(1); } }
+.stage { position: relative; min-height: 26rem; display: grid; place-items: center; padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: 1.8rem; background: linear-gradient(160deg, #fdeccb, #f6dcc4); overflow: hidden; }
+.stage::before { content: ""; position: absolute; width: 22rem; height: 22rem; border-radius: 50%; background: rgba(255, 255, 255, .45); top: -6rem; right: -6rem; }
+.panel { position: relative; width: min(23rem, 100%); }
+.motion .panel.in { animation: panelin .6s var(--back) both; }
+@keyframes panelin { from { opacity: 0; transform: translateY(24px) scale(.96) rotate(-1deg); } }
+.mock { background: #fff; border-radius: 1.4rem; box-shadow: 0 30px 50px -30px rgba(36, 19, 31, .55); overflow: hidden; }
+.mock-img { aspect-ratio: 16 / 9; background: var(--sand); }
+.mock-img img { width: 100%; height: 100%; object-fit: cover; }
+.mock-body { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .6rem; }
+.mock-body small { color: var(--muted); }
+.mini-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .7rem; border-radius: 99px; border: 1.5px solid var(--line); font-size: .82rem; font-weight: 700; transition: background-color .3s, border-color .3s, color .3s; }
+.mini-chip.on { background: var(--plum-2); border-color: var(--plum-2); color: #fff; }
+.price { font: 850 1.5rem/1 "Inter", sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.slot { padding: .7rem .6rem; border: 1.5px solid var(--line); border-radius: .9rem; background: #fff; transition: border-color .3s, background-color .3s, transform .35s var(--back); }
+.slot b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.slot small { font-size: .75rem; color: var(--muted); }
+.slot.full { opacity: .5; }
+.slot.on { border-color: var(--plum-2); background: var(--lilac); transform: scale(1.05); }
+.bon { position: relative; padding: 1.1rem 1.2rem; border-radius: 1.2rem; background: var(--gold); overflow: hidden; }
+.bon::after { content: ""; position: absolute; top: -30px; right: -30px; width: 70px; height: 70px; border-radius: 50%; background: #fff; }
+.bon .t { font: 850 2.6rem/1 "Inter", sans-serif; letter-spacing: -.05em; margin: .2rem 0; }
+.tl { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.tl li { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .9rem; transition: color .3s; }
+.tl li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); background: #fff; transition: background-color .3s, border-color .3s, transform .4s var(--back); }
+.tl li.on { color: var(--ink); font-weight: 750; }
+.tl li.on::before { background: var(--gold); border-color: var(--gold-2); transform: scale(1.15); }
+.code { font: 850 1.2rem/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+.push { position: absolute; left: 50%; top: -1.2rem; width: max-content; max-width: 92%; display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border-radius: 1rem; background: rgba(36, 19, 31, .94); color: var(--cream); font-size: .85rem; font-weight: 650; box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .7); transform: translate(-50%, -20px); opacity: 0; transition: transform .5s var(--back), opacity .3s; }
+.push img { width: 26px; height: 26px; border-radius: 7px; }
+.push.on { transform: translate(-50%, 0); opacity: 1; }
+
+/* Gast of account */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.4vw, 1.6rem); }
+.choice { display: grid; gap: .9rem; align-content: start; padding: clamp(1.3rem, 3vw, 2rem); border-radius: 1.6rem; border: 1px solid var(--line); background: #fff; transition: transform .35s var(--out), box-shadow .35s var(--out); }
+.choice:hover { transform: translateY(-5px); box-shadow: 0 26px 44px -30px rgba(36, 19, 31, .6); }
+.choice.acc { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.choice.acc .muted { color: rgba(255, 244, 233, .72); }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.ticks li { display: grid; grid-template-columns: 24px 1fr; gap: .6rem; }
+.ticks li::before { content: "✓"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--ink); font-weight: 900; font-size: .8rem; }
+.choice .btn { justify-self: start; margin-top: .3rem; }
+
+/* Samen */
+.samen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; padding: clamp(1.4rem, 4vw, 3rem); border-radius: 1.8rem; background: var(--lilac); }
+.table { display: grid; gap: .55rem; }
+.guest { display: grid; grid-template-columns: 40px 1fr auto; gap: .7rem; align-items: center; padding: .6rem .8rem; border-radius: 1rem; background: #fff; box-shadow: 0 10px 20px -18px rgba(36, 19, 31, .6); }
+.motion .guest.enter { animation-duration: .6s; }
+.ava { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 850; }
+.guest small { display: block; color: var(--muted); font-size: .8rem; }
+.st { padding: .2rem .6rem; border-radius: 99px; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.st.paid { background: #d8f1df; color: #1f6b3a; }
+.st.org { background: #fde7c2; color: #8a5413; }
+.st.pick { background: var(--plum-2); color: #fff; }
+
+/* Tegoed en stempels */
+.loyal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
+.cardstack { position: relative; display: grid; gap: 1rem; }
+.scard { padding: 1.2rem 1.3rem; border-radius: 1.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 20px 36px -28px rgba(36, 19, 31, .6); }
+.scard.dark { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.dots { display: grid; grid-template-columns: repeat(8, 1fr); gap: .4rem; margin-top: .8rem; }
+.dots.d12 { grid-template-columns: repeat(12, 1fr); }
+.dot { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #d9c6b3; display: grid; place-items: center; font: 900 .8rem/1 "Nunito", sans-serif; color: transparent; transition: background-color .3s; }
+.scard.dark .dot { border-color: rgba(255, 244, 233, .3); }
+.dot.on { border: 0; background: var(--plum-2); color: var(--gold); }
+.scard.dark .dot.on { background: var(--gold); color: var(--ink); }
+.dot.welcome { background: var(--gold-soft); color: var(--plum-2); border: 0; }
+.motion .dot.stamped { animation: stamped .6s var(--back) both; }
+@keyframes stamped { 0% { transform: scale(1.9) rotate(-18deg); opacity: 0; } 60% { transform: scale(.9) rotate(4deg); opacity: 1; } 100% { transform: none; } }
+.rules { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .7rem; }
+.rules li { display: grid; grid-template-columns: 34px 1fr; gap: .7rem; align-items: start; }
+.rules li span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); font: 900 .95rem/1 "Nunito", sans-serif; }
+.rules p { color: var(--muted); }
+
+/* FAQ */
+.faq { display: grid; gap: .6rem; max-width: 48rem; }
+.faq details { border: 1px solid var(--line); border-radius: 1.1rem; background: #fff; overflow: hidden; transition: box-shadow .3s; }
+.faq details[open] { box-shadow: 0 18px 30px -26px rgba(36, 19, 31, .6); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: .8rem 1.1rem; cursor: pointer; font-weight: 750; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--sand); font-weight: 800; transition: transform .35s var(--back), background-color .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--gold); }
+.faq .a { padding: 0 1.1rem 1.1rem; color: var(--muted); }
+.motion .faq details[open] .a { animation: up .4s var(--out) both; }
+
+/* Slot */
+.outro { display: grid; justify-items: center; gap: 1rem; text-align: center; padding: clamp(2.4rem, 6vw, 4rem) 1.2rem; border-radius: 1.8rem; background: var(--sand); }
+.outro img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 20px 40px -22px rgba(36, 19, 31, .7); }
+.outro h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.outro .acts { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+
+@media (max-width: 900px) {
+  .hero-in, .steps, .samen, .loyal { grid-template-columns: 1fr; }
+  .vid { transform: none; }
+}
+@media (max-width: 640px) {
+  .hero { margin: 0; border-radius: 0 0 1.4rem 1.4rem; }
+  .duo { grid-template-columns: 1fr; }
+  .stage { min-height: 24rem; }
+  .dots.d12 { grid-template-columns: repeat(6, 1fr); }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#hoofdinhoud">Naar de inhoud</a>
+<header class="masthead">
+  <nav class="shell masthead-inner" aria-label="Hoofdnavigatie">
+    <a class="brand" href="/" data-local="#" aria-label="Pakjehap, startpagina"><img src="https://pakjehap.com/web-assets/samen-aan-tafel/web-assets/mark.png" alt="" width="36" height="36"><span>pakjehap<small>.com</small></span></a>
+    <div class="nav"><a href="/zaakvoerders/" data-local="pakjehap-voor-zaken.html">Voor afhaalzaken</a><a href="/nieuw-bij-pakjehap/" data-local="pakjehap-nieuw-bij-pakjehap.html" aria-current="page">Nieuw bij Pakjehap</a><a href="/online-bestellen/" data-local="pakjehap-online-bestellen.html">Bestellen</a><a href="/samen-bestellen/" data-local="pakjehap-samen-bestellen.html">Samen bestellen</a><a href="/account/" data-local="pakjehap-account.html">Mijn account</a></div>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero-in">
+    <div>
+      <p class="eyebrow enter-me">Nieuw bij Pakjehap?</p>
+      <h1 id="hero-title">Bestel vooraf.<br>Haal af op <em>jouw uur.</em></h1>
+      <p class="lead enter-me">Bestel bij een afhaalzaak in je buurt en haal je eten op het gekozen uur af. Dat kan op de website of in de app.</p>
+      <div class="acts enter-me">
+        <a class="btn btn-gold" href="/online-bestellen/" data-local="pakjehap-online-bestellen.html">Probeer je eerste bestelling</a>
+        <a class="btn btn-ghost-light" href="#stappen">Zo werkt het</a>
+      </div>
+      <div class="facts enter-me"><span>Geen klantabonnement</span><span>Online betalen</span><span>Als gast of met account</span></div>
+    </div>
+    <div class="vid enter-me">
+      <video controls playsinline preload="none" poster="https://pakjehap.com/web-assets/pakjehap-promo/poster-klanten.jpg" aria-label="Video: zo werkt Pakjehap voor klanten">
+        <source src="https://pakjehap.com/web-assets/pakjehap-promo/pakjehap-promo-klanten.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<main id="hoofdinhoud" class="shell">
+  <!-- Stappen -->
+  <section class="sec" id="stappen" aria-labelledby="st-title">
+    <div class="sec-head reveal"><p class="eyebrow">Zo bestel je</p><h2 id="st-title">Drie stappen, en je eten wacht op jou.</h2></div>
+    <div class="steps" id="steps">
+      <div class="step-tabs" role="tablist" aria-label="Stappen">
+        <button class="step-tab" role="tab" aria-selected="true" data-step="0"><span class="n">1</span><span><b>Kies je eten</b><p>Open de menukaart, kies je gerechten, pas ingrediënten aan en voeg extra's toe. Allergenen staan bij het gerecht.</p></span><span class="bar"></span></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="1"><span class="n">2</span><span><b>Kies je afhaaluur</b><p>In je mandje zie je het totaal. Kies een vrij afhaaluur, ga verder als gast of met je account en betaal online.</p></span><span class="bar"></span></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="2"><span class="n">3</span><span><b>Volg en haal af</b><p>Volg je bestelling onder Bestellingen. Op je afhaalbon staan je uur en code. Geef je afhaalnaam en code door aan de balie.</p></span><span class="bar"></span></button>
+      </div>
+      <div class="stage" role="tabpanel" aria-live="polite"><div class="panel" id="panel"></div></div>
+    </div>
+  </section>
+
+  <!-- Gast of account -->
+  <section class="sec" aria-labelledby="ga-title">
+    <div class="sec-head reveal"><p class="eyebrow">Als gast of met een account?</p><h2 id="ga-title">Jij kiest hoe je bestelt.</h2></div>
+    <div class="duo">
+      <article class="choice reveal"><h3 style="font-size:1.5rem">Verder als gast</h3><p class="muted">Snel bestellen zonder account.</p>
+        <ul class="ticks"><li>Vul je afhaalnaam en contactgegevens in</li><li>Betaal online en bekijk je afhaalbon</li><li>Bewaar je gastbon op je toestel</li></ul>
+        <a class="btn btn-line" href="/online-bestellen/" data-local="pakjehap-online-bestellen.html">Ga naar bestellen</a></article>
+      <article class="choice acc reveal"><h3 style="font-size:1.5rem">Met een Pakjehap-account</h3><p class="muted">Handig als je vaker bestelt.</p>
+        <ul class="ticks"><li>Bekijk je bestelgeschiedenis</li><li>Laad Pakjetegoed op en betaal met je saldo</li><li>Spaar stempels per zaak én bij Pakjehap</li><li>Betaal je eigen deel bij samen bestellen</li></ul>
+        <a class="btn btn-gold" href="/account/" data-local="pakjehap-account.html">Probeer Mijn account</a></article>
+    </div>
+  </section>
+
+  <!-- Samen -->
+  <section class="sec" aria-labelledby="sa-title">
+    <div class="samen">
+      <div class="reveal"><p class="eyebrow" style="color:var(--plum-2)">Met meer aan tafel?</p><h2 id="sa-title" style="font-size:clamp(2rem,4.4vw,3.2rem)">Eén link. Iedereen kiest.</h2>
+        <p class="muted" style="margin:.9rem 0 1.2rem;font-size:1.05rem">Deel een uitnodigingslink. Iedereen kiest zijn eigen gerechten en één persoon haalt alles op.</p>
+        <ul class="ticks" style="margin-bottom:1.4rem"><li>Met een account betaal je je eigen deel.</li><li>Doe je mee als gast, dan betaalt de organisator jouw deel.</li></ul>
+        <a class="btn btn-dark" href="/samen-bestellen/" data-local="pakjehap-samen-bestellen.html">Probeer samen bestellen</a></div>
+      <div class="table" id="table" aria-hidden="true">
+        <div class="guest reveal"><span class="ava" style="background:#532140">A</span><span><b>Alex</b><small>Organisator · Club deluxe</small></span><span class="st pick">Haalt op</span></div>
+        <div class="guest reveal"><span class="ava" style="background:#3f7f5b">L</span><span><b>Lotte</b><small>Account · Kip krokant</small></span><span class="st paid">Betaalt zelf</span></div>
+        <div class="guest reveal"><span class="ava" style="background:#c9862a">A</span><span><b>Arne</b><small>Gast · Groene hummus</small></span><span class="st org">Organisator betaalt</span></div>
+        <div class="guest reveal"><span class="ava" style="background:#b2493b">N</span><span><b>Noor</b><small>Account · Club deluxe</small></span><span class="st paid">Betaalt zelf</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tegoed en stempels -->
+  <section class="sec" aria-labelledby="lo-title">
+    <div class="loyal">
+      <div class="reveal"><p class="eyebrow" style="color:var(--plum-2)">Pakjetegoed en stempels</p><h2 id="lo-title" style="font-size:clamp(2rem,4.4vw,3.2rem)">Betaal met saldo, spaar mee.</h2>
+        <ol class="rules">
+          <li><span>1</span><div><b>Laad Pakjetegoed op</b><p>In Mijn account, vanaf € 20 in stappen van € 5.</p></div></li>
+          <li><span>2</span><div><b>Betaal volledig met je saldo</b><p>Een afgehaalde bestelling vanaf € 7,50 geeft een stempel op de zaakkaart én op de Pakjehapkaart.</p></div></li>
+          <li><span>3</span><div><b>Volle kaart, korting</b><p>Een volle zaakkaart (8) of Pakjehapkaart (12) geeft tot 5% korting op een volgende saldobetaling vanaf € 7,50. Je kiest bij het betalen of je ze gebruikt.</p></div></li>
+        </ol>
+        <p class="note" style="margin-top:1rem">Je eerste kaarten starten met twee welkomststempels. Gasten en overschrijvingen sparen niet.</p></div>
+      <div class="cardstack reveal" id="cards" aria-hidden="true">
+        <div class="scard"><div class="row"><b>De Broodbar</b><small class="muted" id="c1">2 van 8</small></div><div class="dots" id="d8"></div></div>
+        <div class="scard dark"><div class="row"><b>Pakjehapkaart</b><small id="c2" style="opacity:.75">2 van 12</small></div><div class="dots d12" id="d12"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" aria-labelledby="fq-title">
+    <div class="sec-head reveal"><p class="eyebrow">Veelgestelde vragen</p><h2 id="fq-title">Goed om te weten.</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Kost Pakjehap iets voor mij?</summary><p class="a">Er is geen klantabonnement. Je ziet het totaal in je mandje vóór je betaalt.</p></details>
+      <details class="reveal"><summary>Hoe betaal ik?</summary><p class="a">Je betaalt online bij het bestellen, of met je Pakjetegoed als je een account hebt. Aan de toonbank hoef je niets meer te betalen.</p></details>
+      <details class="reveal"><summary>Kan ik bij meerdere zaken tegelijk bestellen?</summary><p class="a">Elke afhaalzaak heeft een apart mandje. Rond je bestelling bij de ene zaak af voordat je bij een andere bestelt. Je kiest per bestelling een afhaaluur.</p></details>
+      <details class="reveal"><summary>Wat als ik mijn bestelling wil wijzigen of te laat ben?</summary><p class="a">Neem na bevestiging rechtstreeks contact op met de afhaalzaak als je iets wilt wijzigen of later aankomt. Hou je afhaaluur en bestelcode bij de hand. Die staan op je afhaalbon.</p></details>
+      <details class="reveal"><summary>Waar kan ik terecht met een betaalprobleem?</summary><p class="a">Open je afhaalbon in Bestellingen en klap Hulp bij deze bestelling uit. Daar vind je wat je moet doen.</p></details>
+      <details class="reveal"><summary>Heb ik de app nodig?</summary><p class="a">Nee. Je kunt bestellen op de website of in de app.</p></details>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="outro reveal"><img src="https://pakjehap.com/web-assets/samen-aan-tafel/web-assets/mark.png" alt="" id="outro-mark"><h2>Klaar voor je eerste hap?</h2><p class="muted">Kies een zaak, kies je uur en haal af zonder wachten.</p>
+      <div class="acts"><a class="btn btn-gold" href="/online-bestellen/" data-local="pakjehap-online-bestellen.html">Bestel nu</a><a class="btn btn-line" href="/samen-bestellen/" data-local="pakjehap-samen-bestellen.html">Samen bestellen</a></div></div>
+  </section>
+  <p class="foot">In deze preview gebruik je voorbeeldmenu's, demoaccounts en demobetalingen.</p>
+</main>
+
+<script>
+/* Gedeelde hulpjes: motion, geld, toast. */
+var PH = (function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) document.documentElement.classList.add('motion');
+  var IMG = 'https://pakjehap.com/web-assets/samen-aan-tafel/';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function euro(c) { return '€ ' + (c / 100).toFixed(2).replace('.', ','); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function play(el, cls, i) {
+    if (reduce || !el) return;
+    el.classList.remove(cls); if (i !== undefined) el.style.setProperty('--i', i);
+    void el.offsetWidth; el.classList.add(cls);
+    el.addEventListener('animationend', function d() { el.classList.remove(cls); el.removeEventListener('animationend', d); });
+  }
+  // Nieuwe weergave: titel en blokken schuiven één voor één binnen
+  function enter(root, sel) {
+    if (reduce || !root) return;
+    var t = $('h1', root); if (t) play(t, 'title-in');
+    $$(sel || '.enter-me', root).filter(function (b) { return b.offsetParent !== null; }).slice(0, 16)
+      .forEach(function (b, i) { play(b, 'enter', i + 1); });
+  }
+  function fly(from, to, done) {
+    if (reduce || !from || !to) { if (done) done(); return; }
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    var dot = document.createElement('span'); dot.className = 'fly'; document.body.appendChild(dot);
+    var lift = Math.min(170, Math.abs(x1 - x0) * .35 + 60), fr = [];
+    for (var k = 0; k <= 14; k++) { var t = k / 14; fr.push({ transform: 'translate(' + (x0 + (x1 - x0) * t) + 'px,' + (y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * lift) + 'px) scale(' + (1 - .45 * t) + ')' }); }
+    dot.animate(fr, { duration: 640, easing: 'cubic-bezier(.45,0,.3,1)' }).onfinish = function () { dot.remove(); if (done) done(); };
+  }
+  function crumbs(x, y, n, spread) {
+    if (reduce) return;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('span'); c.className = 'crumb'; c.style.position = 'fixed';
+      c.style.left = x + 'px'; c.style.top = y + 'px';
+      c.style.width = c.style.height = (4 + Math.random() * 5).toFixed(1) + 'px';
+      var a = (-70 + Math.random() * 150) * Math.PI / 180, d = (spread || 60) * (.5 + Math.random());
+      c.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+      c.style.setProperty('--dy', (Math.sin(a) * d + 50).toFixed(1) + 'px');
+      document.body.appendChild(c); setTimeout(c.remove.bind(c), 800);
+    }
+  }
+  function bite(img) {
+    if (reduce || !img) return;
+    img.classList.add('biting');
+    var r = img.getBoundingClientRect();
+    setTimeout(function () { crumbs(r.left + r.width * .7, r.top + r.height * .3, 6, 24); }, 90);
+    setTimeout(function () { img.classList.remove('biting'); }, 950);
+  }
+  var toastT;
+  function toast(msg) {
+    var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('is-on'); clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
+  }
+  // Los geopend (file://): links tussen de drie pagina's wijzen naar de bestanden ernaast
+  document.addEventListener('click', function (e) {
+    if (location.protocol !== 'file:') return;
+    var a = e.target.closest('a[data-local]'); if (!a || a.dataset.go) return;
+    e.preventDefault(); if (a.dataset.local !== '#') location.href = a.dataset.local;
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    var head = $('.masthead');
+    if (head) { var on = function () { head.classList.toggle('is-scrolled', scrollY > 8); }; addEventListener('scroll', on, { passive: true }); on(); }
+    setTimeout(function () { bite($('.masthead .brand img')); }, 500);
+  });
+  return { reduce: reduce, IMG: IMG, $: $, $$: $$, euro: euro, esc: esc, play: play, enter: enter, fly: fly, crumbs: crumbs, bite: bite, toast: toast };
+})();
+
+/* Demomenu's zoals op pakjehap.com (zaken, gerechten, prijzen in cent, afhaaluren). */
+var SHOPS = [
+  { id: 'broodjes', name: 'De Broodbar', kind: 'Broodjeszaak', img: 'demo-broodje', loc: 'Brugge · Demomenu',
+    desc: 'Vers belegde broodjes, ook met veggie beleg.', pickup: 'Meld je aan de afhaalbalie met je afhaalnaam en bestelcode.',
+    slots: ['12:00', '12:15', '12:30', '12:45'], full: ['12:15'],
+    products: [
+      { id: 'club', name: 'Club deluxe', desc: 'Kaas, ham, ei en frisse groentjes', cat: 'Klassiekers', img: 'demo-broodje', price: 690, extras: [['Extra kaas', 90], ['Extra ei', 70]], omit: ['Zonder tomaat', 'Zonder ei', 'Zonder kaas'], allergens: 'Tarwe (gluten), melk, ei' },
+      { id: 'kip', name: 'Kip krokant', desc: 'Krokante kip, sla en huisdressing', cat: 'Klassiekers', img: 'demo-kip', price: 740, extras: [['Extra kip', 180], ['Extra sla', 50]], omit: ['Zonder sla', 'Zonder huisdressing'], allergens: 'Tarwe (gluten), ei, mosterd' },
+      { id: 'veggie', name: 'Groene hummus', desc: 'Hummus, komkommer en gegrilde groenten', cat: 'Veggie', img: 'demo-veggie', price: 650, extras: [['Extra hummus', 90], ['Extra gegrilde groenten', 110]], omit: ['Zonder komkommer'], allergens: 'Tarwe (gluten), sesam' }
+    ] },
+  { id: 'pizza', name: 'Pizzeria Oliva', kind: 'Pizzeria', img: 'demo-pizza', loc: 'Brugge · Demomenu',
+    desc: 'Pizza uit de oven en bijgerechten om te delen.', pickup: 'Haal je bestelling binnen af aan de pizzatoog. Hou je bestelcode bij de hand.',
+    slots: ['17:45', '18:00', '18:15', '18:30'], full: ['18:00'],
+    products: [
+      { id: 'margherita', name: 'Margherita', desc: 'Tomatensaus, mozzarella en basilicum', cat: 'Pizza', img: 'demo-pizza', price: 1120, extras: [['Extra mozzarella', 150], ['Olijven', 110]], omit: ['Zonder basilicum', 'Zonder mozzarella'], allergens: 'Tarwe (gluten), melk' },
+      { id: 'olijven', name: 'Olijven met kruiden', desc: 'Groene olijven met citroen en oregano', cat: 'Sides', img: '', price: 370, extras: [['Extra olijven', 120]], omit: ['Zonder oregano', 'Zonder citroen'], allergens: '' }
+    ] },
+  { id: 'frituur', name: 'Frituur Goud', kind: 'Frituur', img: 'demo-friet', loc: 'Brugge · Demomenu',
+    desc: 'Verse frietjes en huisburgers.', pickup: 'Geef je afhaalnaam en bestelcode door aan de balie voor online bestellingen.',
+    slots: ['17:30', '17:45', '18:00', '18:15'], full: ['17:45'],
+    products: [
+      { id: 'burger', name: 'Huisburger', desc: 'Burger met cheddar, sla en huisdressing', cat: 'Burgers', img: 'demo-burger', price: 825, extras: [['Extra cheddar', 100], ['Extra burger', 250]], omit: ['Zonder cheddar', 'Zonder sla', 'Zonder huisdressing'], allergens: 'Tarwe (gluten), melk, ei, mosterd' },
+      { id: 'friet', name: 'Verse frietjes', desc: 'Goudbruin gebakken met een snufje zout', cat: 'Frieten', img: 'demo-friet', price: 360, extras: [['Ketchup', 80], ['Grote portie', 130]], omit: ['Zonder zout'], allergens: '' }
+    ] }
+];
+function imgUrl(name) { return name ? PH.IMG + 'redesign-assets/' + name + '.webp' : ''; }
+function shopById(id) { return SHOPS.filter(function (s) { return s.id === id; })[0]; }
+// Foto of, als die er niet is, een warm vlak met de beginletter
+function photo(name, alt, cls) {
+  return name ? '<img class="' + (cls || '') + '" src="' + imgUrl(name) + '" alt="' + PH.esc(alt || '') + '" loading="lazy">'
+    : '<span class="' + (cls || '') + ' ph-fallback" aria-hidden="true">' + PH.esc((alt || '?').charAt(0)) + '</span>';
+}
+
+</script>
+<script>
+
+(function () {
+  'use strict';
+  var $ = PH.$, $$ = PH.$$, euro = PH.euro;
+  PH.enter(document.querySelector('.hero'), '.enter-me');
+
+  // Blokken verschijnen één keer bij scrollen
+  var groups = new Map();
+  $$('.reveal').forEach(function (el) { var p = el.parentElement, n = groups.get(p) || 0; el.style.setProperty('--i', n); groups.set(p, n + 1); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('seen'); PH.play(e.target, 'enter', +e.target.style.getPropertyValue('--i') || 0);
+      if (e.target.id === 'cards') stampDemo();
+      if (e.target.classList.contains('outro')) setTimeout(function () { PH.bite($('#outro-mark')); }, 400);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  /* ---------- Stappen: wisselen automatisch, klikken kan ook ---------- */
+  var panel = $('#panel'), cur = 0, timer = null, sub = [];
+  var DUR = 6200;
+  var views = [
+    function () {
+      panel.innerHTML = '<div class="mock"><div class="mock-img"><img src="' + PH.IMG + 'redesign-assets/demo-broodje.webp" alt=""></div><div class="mock-body">' +
+        '<small>Voorbeeldmenu · De Broodbar</small><h3 style="font-size:1.3rem">Club deluxe</h3><small>Kaas, ham, ei en frisse groentjes</small>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:.4rem"><span class="mini-chip" id="m1">Zonder tomaat</span><span class="mini-chip" id="m2">+ Extra kaas € 0,90</span></div>' +
+        '<small>Allergenen: tarwe (gluten), melk, ei</small><div class="row"><span class="price" id="mp">€ 6,90</span><span class="btn btn-gold btn-sm" id="madd">Voeg toe</span></div></div></div>';
+      later(function () { $('#m1').classList.add('on'); }, 1100);
+      later(function () { $('#m2').classList.add('on'); count($('#mp'), 690, 780); }, 2200);
+      later(function () { var b = $('#madd'); PH.play(b, 'bump'); b.textContent = 'In je mandje ✓'; }, 3600);
+    },
+    function () {
+      panel.innerHTML = '<div class="mock"><div class="mock-body"><small>Vandaag afhalen bij De Broodbar</small><h3 style="font-size:1.3rem">Kies wanneer je langskomt</h3>' +
+        '<div class="slots"><div class="slot full"><b>12:15</b><small>Volzet</small></div><div class="slot" id="s2"><b>12:30</b><small>Beschikbaar</small></div><div class="slot" id="s3"><b>12:45</b><small>Beschikbaar</small></div></div>' +
+        '<div class="row total"><span>Totaal</span><b>€ 7,80</b></div><span class="btn btn-gold btn-full" id="mpay">Betaal online</span></div></div>';
+      later(function () { $('#s3').classList.add('on'); }, 900);
+      later(function () { $('#s3').classList.remove('on'); $('#s2').classList.add('on'); $('#s2 small').textContent = 'Gekozen'; }, 1900);
+      later(function () { var b = $('#mpay'); PH.play(b, 'bump'); b.textContent = 'Betaald ✓'; }, 3300);
+    },
+    function () {
+      panel.innerHTML = '<div class="push" id="push"><img src="' + PH.IMG + 'web-assets/mark.png" alt=""><span>Je bestelling bij De Broodbar is klaar.</span></div>' +
+        '<div class="mock"><div class="mock-body"><small>Afhaalbon · Voorbeeld</small><div class="bon"><small>Vandaag om</small><div class="t">12:30</div><b>De Broodbar · Alex</b></div>' +
+        '<ol class="tl"><li class="on" id="t0">Ontvangen</li><li id="t1">In bereiding</li><li id="t2">Klaar om af te halen</li></ol>' +
+        '<div class="row"><small>Afhaalcode</small><span class="code">PH-DC12AF</span></div></div></div>';
+      later(function () { $('#t1').classList.add('on'); }, 1100);
+      later(function () { $('#t2').classList.add('on'); $('#push').classList.add('on'); var b = $('.bon'); var r = b.getBoundingClientRect(); PH.crumbs(r.right - 16, r.top + 16, 10, 60); }, 2400);
+    }
+  ];
+  function later(fn, ms) { sub.push(setTimeout(fn, PH.reduce ? 0 : ms)); }
+  function count(el, a, b) {
+    if (PH.reduce) { el.textContent = euro(b); return; }
+    var t0 = performance.now(); (function s(now) { var k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = euro(Math.round(a + (b - a) * e)); if (k < 1) requestAnimationFrame(s); else PH.play(el, 'bump'); })(t0);
+  }
+  function show(i, auto) {
+    cur = i; sub.forEach(clearTimeout); sub = [];
+    $$('.step-tab').forEach(function (t, k) {
+      t.setAttribute('aria-selected', k === i);
+      var bar = $('.bar', t); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    });
+    views[i]();
+    panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in');
+    clearTimeout(timer);
+    if (!PH.reduce) timer = setTimeout(function () { show((cur + 1) % 3, true); }, DUR);
+  }
+  $$('.step-tab').forEach(function (t) { t.style.setProperty('--dur', DUR + 'ms'); t.addEventListener('click', function () { show(+t.dataset.step); }); });
+  var steps = $('#steps');
+  steps.addEventListener('mouseenter', function () { steps.classList.add('paused'); clearTimeout(timer); });
+  steps.addEventListener('mouseleave', function () { steps.classList.remove('paused'); clearTimeout(timer); if (!PH.reduce) timer = setTimeout(function () { show((cur + 1) % 3, true); }, 2500); });
+  show(0);
+
+  /* ---------- Stempelkaarten: welkomststempels, daarna een stempel erbij ---------- */
+  function dots(el, n) { var h = ''; for (var i = 0; i < n; i++) h += '<span class="dot' + (i < 2 ? ' welcome' : '') + '">' + (i < 2 ? 'p' : '') + '</span>'; el.innerHTML = h; }
+  dots($('#d8'), 8); dots($('#d12'), 12);
+  var stamped = false;
+  function stampDemo() {
+    if (stamped) return; stamped = true;
+    setTimeout(function () {
+      [['#d8', '#c1', 8], ['#d12', '#c2', 12]].forEach(function (x, k) {
+        setTimeout(function () {
+          var d = $(x[0]).children[2]; d.className = 'dot on stamped'; d.textContent = 'p';
+          $(x[1]).textContent = '3 van ' + x[2]; PH.play($(x[1]), 'bump');
+          var r = d.getBoundingClientRect(); PH.crumbs(r.left + r.width / 2, r.top + r.height / 2, 8, 40);
+        }, k * 450);
+      });
+    }, 900);
+  }
+})();
+
+</script>
+</body>
+</html>
