@@ -1,0 +1,257 @@
+<!--
+  PAKJEHAP · MOTION EN MERKSTIJL VOOR /account/
+  Voor wie dit op de site zet (bv. ChatGPT):
+  - Plak dit hele blok in de bestaande pagina /account/, net vóór </body>,
+    dus NA het bestaande script (customer-account.js).
+  - Verander niets aan de bestaande HTML of aan customer-account.js: dit blok legt alleen stijl
+    en beweging over de pagina en luistert mee. Bestellen, betalen en accounts blijven
+    precies werken zoals nu.
+  - Wat het doet:
+      * Tabbladen, kaarten en formulier komen na elkaar binnen bij elke weergave.
+      * Saldokaart: een gouden glans schuift er één keer over.
+      * Opladen: bolletje vliegt naar het saldo, het bedrag springt.
+      * Voordelen verschijnen na elkaar; de melding onderaan veert omhoog.
+      * Merkstijl van de nieuwe homepage: aubergine en goud, Inter voor koppen en tekst,
+        Nunito voor het woordmerk. Het kader rond de kop na elke stap is weg.
+      * Header krijgt een schaduw bij scrollen; het logo neemt bij het laden een hap.
+      * Bij "minder beweging" (prefers-reduced-motion) staat alles stil.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<style id="pakjehap-motion-css">
+/* ===== Pakjehap merkstijl (zelfde als de nieuwe homepage) ===== */
+:root {
+  --ink: #24131f;
+  --body: #3a2a35;
+  --muted: #6e5b67;
+  --paper: #fff9f1;
+  --cream: #f7ead8;
+  --gold: #f3b856;
+  --line: #ebdccb;
+  --lime: #fde7c2;
+  --heading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body-type: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pjm-plum: #532140;
+  --pjm-gold-2: #e0973e;
+  --pjm-out: cubic-bezier(0, 0, .3, 1);
+  --pjm-back: cubic-bezier(.34, 1.56, .64, 1);
+}
+body { font-family: var(--body-type); -webkit-font-smoothing: antialiased; }
+main h1, main h2, dialog h2 { font-family: var(--heading); font-weight: 850; letter-spacing: -.035em; }
+main h1 { line-height: 1; }
+main h3 { font-family: var(--heading); font-weight: 750; letter-spacing: -.02em; }
+.brand span { font-family: "Nunito", system-ui, sans-serif; font-weight: 900; color: var(--ink); letter-spacing: -.02em; }
+.brand-domain { color: var(--pjm-plum); opacity: .7; }
+.customer-masthead a:not(.brand) { color: var(--ink); }
+
+/* Koppen die de app zelf focust (bij elke stap) geen kader meer; toetsenbord-focus blijft zichtbaar */
+[tabindex="-1"]:focus { outline: none; }
+:focus-visible { outline-color: var(--pjm-gold-2); }
+
+/* Header: schaduw als je scrolt */
+.masthead { transition: box-shadow .45s var(--pjm-out), background-color .45s; }
+.masthead.pjm-scrolled { box-shadow: 0 10px 30px -24px rgba(36, 19, 31, .6); }
+
+/* Knoppen: lichte lift bij hover, indrukken bij klikken */
+main button, main a[class*="button"], main [class*="-action"], main [class*="-button"] {
+  transition: transform .18s var(--pjm-out), box-shadow .18s var(--pjm-out), background-color .2s, color .2s, border-color .2s;
+}
+main button:not(:disabled):active, main a[class*="button"]:active { transform: scale(.97); }
+
+/* ===== Motion ===== */
+.pjm .pjm-enter { animation: pjm-up .55s var(--pjm-out) both; animation-delay: calc(var(--pjm-i, 0) * 55ms); }
+.pjm .pjm-title { animation: pjm-title .7s var(--pjm-out) both; }
+.pjm .pjm-pop { animation: pjm-pop .5s var(--pjm-back) both; }
+.pjm .pjm-bump { animation: pjm-bump .45s var(--pjm-back); }
+@keyframes pjm-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pjm-title { from { opacity: 0; transform: translateY(.3em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
+@keyframes pjm-pop { from { opacity: 0; transform: translateY(-6px) scale(.94); } }
+@keyframes pjm-bump { 40% { transform: scale(1.12); color: var(--pjm-plum); } }
+
+/* De hap op het logo: krimpen, schok, kruimels */
+.brand { position: relative; }
+.brand img.pjm-biting { animation: pjm-squash .9s both; }
+@keyframes pjm-squash {
+  0% { transform: scale(1) rotate(0); }
+  9% { transform: scale(.9) rotate(-5deg); }
+  15% { transform: scale(1.07) rotate(2deg); }
+  40% { transform: scale(.98) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.pjm-crumb { position: absolute; width: 5px; height: 5px; border-radius: 40%; background: var(--gold); pointer-events: none; z-index: 5;
+  animation: pjm-crumb .7s var(--pjm-out) forwards; }
+@keyframes pjm-crumb { to { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; } }
+
+/* Iets vliegt naar het mandje */
+.pjm-fly { position: fixed; z-index: 9999; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 3px #fff, 0 8px 16px -6px rgba(36, 19, 31, .6); pointer-events: none; }
+
+/* Dialogen en sheets: veren omhoog */
+.pjm dialog[open] { animation: pjm-sheet .45s var(--pjm-back) both; }
+.pjm dialog[open]::backdrop { animation: pjm-fade .3s ease both; }
+@keyframes pjm-sheet { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+@keyframes pjm-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pjm .pjm-enter, .pjm .pjm-title, .pjm .pjm-pop, .pjm .pjm-bump, .pjm dialog[open], .brand img.pjm-biting { animation: none !important; }
+  .pjm-fly, .pjm-crumb { display: none !important; }
+}
+
+/* ===== Mijn account ===== */
+.acct-chip { transition: background-color .25s var(--pjm-out), color .25s, border-color .25s, transform .2s var(--pjm-back); }
+.acct-chip:hover { transform: translateY(-2px); }
+.acct-card { transition: box-shadow .3s var(--pjm-out), transform .3s var(--pjm-out); }
+
+/* Saldokaart: gouden glans die één keer over de kaart schuift */
+.acct-balance { position: relative; overflow: hidden; }
+.acct-balance::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.pjm .acct-balance.pjm-enter::after { animation: pjm-shine 1.2s var(--pjm-out) .5s both; }
+@keyframes pjm-shine { to { transform: translateX(120%); } }
+.acct-amount { display: inline-block; transform-origin: left center; font-variant-numeric: tabular-nums; }
+
+/* Voordelen: na elkaar */
+.pjm .acct-benefit-list > * { animation: pjm-up .45s var(--pjm-out) both; animation-delay: calc(.35s + var(--pjm-i, 0) * 110ms); }
+
+/* Melding onderaan schuift omhoog */
+.pjm .acct-feedback:not([hidden]):not(:empty) { animation: pjm-toast .5s var(--pjm-back) both; }
+@keyframes pjm-toast { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+</style>
+<script id="pakjehap-motion-js">
+/* ===== Pakjehap motion-laag (gedeeld) =====
+   Legt alleen beweging en stijl over de bestaande pagina. De logica van de pagina
+   (bestellen, betalen, account) blijft onaangeroerd: we luisteren alleen mee. */
+var PJM = (function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) document.documentElement.classList.add('pjm');
+
+  function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+
+  // Speel een animatieklasse (opnieuw) af
+  function play(el, cls, i) {
+    if (reduce || !el) return;
+    el.classList.remove(cls);
+    if (i !== undefined) el.style.setProperty('--pjm-i', i);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener('animationend', function done() { el.classList.remove(cls); el.removeEventListener('animationend', done); });
+  }
+
+  // Blokken van een nieuwe stap/weergave schuiven één voor één binnen
+  function enter(root, blockSel, titleSel) {
+    if (reduce || !root) return;
+    var t = root.querySelector(titleSel || 'h1');
+    if (t) play(t, 'pjm-title');
+    var blocks = [].slice.call(root.querySelectorAll(blockSel)).filter(function (b) { return b.offsetParent !== null; });
+    blocks.slice(0, 14).forEach(function (b, i) { play(b, 'pjm-enter', i + 1); });
+  }
+
+  // Herken een nieuwe weergave aan een gewijzigde sleutel (bv. de kop) en speel dan enter()
+  function watchViews(root, keyFn, onView) {
+    if (!root) return;
+    var last = null, queued = false;
+    var check = function () {
+      queued = false;
+      var key = keyFn();
+      if (key !== last) { last = key; onView(); }
+    };
+    new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(check); } })
+      .observe(root, { childList: true, subtree: true });
+    check();
+  }
+
+  // Waarde verandert (totaal, teller, saldo) → kleine sprong
+  function bumpOnChange(sel, scope) {
+    var seen = new WeakMap();
+    var scan = function () {
+      [].forEach.call((scope || document).querySelectorAll(sel), function (el) {
+        var v = el.textContent.trim();
+        if (seen.has(el) && seen.get(el) !== v) play(el, 'pjm-bump');
+        seen.set(el, v);
+      });
+    };
+    new MutationObserver(function () { requestAnimationFrame(scan); })
+      .observe(scope || document.body, { childList: true, subtree: true, characterData: true });
+    scan();
+  }
+
+  // Een goudkleurig bolletje vliegt in een boog van a naar b
+  function fly(fromEl, toEl, done) {
+    if (reduce || !fromEl || !toEl) { if (done) done(); return; }
+    var a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    if (!b.width) { if (done) done(); return; }
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    var dot = document.createElement('span'); dot.className = 'pjm-fly'; document.body.appendChild(dot);
+    var lift = Math.min(160, Math.abs(x1 - x0) * .35 + 60);
+    var frames = [];
+    for (var k = 0; k <= 12; k++) {
+      var t = k / 12, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * lift;
+      frames.push({ transform: 'translate(' + x + 'px,' + y + 'px) scale(' + (1 - .45 * t) + ')' });
+    }
+    dot.style.left = '0px'; dot.style.top = '0px';
+    var anim = dot.animate(frames, { duration: 620, easing: 'cubic-bezier(.45,0,.3,1)' });
+    anim.onfinish = function () { dot.remove(); if (done) done(); };
+  }
+
+  // De hap op het logo
+  function bite(img) {
+    if (reduce || !img) return;
+    img.classList.add('pjm-biting');
+    var host = img.parentElement, s = img.getBoundingClientRect().width;
+    setTimeout(function () {
+      for (var i = 0; i < 6; i++) {
+        var c = document.createElement('span'); c.className = 'pjm-crumb';
+        var a = (-70 + Math.random() * 110) * Math.PI / 180, d = s * (.4 + Math.random() * .5);
+        c.style.left = (img.offsetLeft + s * .7) + 'px'; c.style.top = (img.offsetTop + s * .3) + 'px';
+        c.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+        c.style.setProperty('--dy', (Math.sin(a) * d + s * .35).toFixed(1) + 'px');
+        host.appendChild(c); setTimeout(c.remove.bind(c), 800);
+      }
+    }, 90);
+    setTimeout(function () { img.classList.remove('pjm-biting'); }, 950);
+  }
+
+  ready(function () {
+    var head = document.querySelector('.masthead');
+    if (head) {
+      var on = function () { head.classList.toggle('pjm-scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', on, { passive: true }); on();
+    }
+    setTimeout(function () { bite(document.querySelector('.masthead .brand img')); }, 500);
+  });
+
+  return { reduce: reduce, ready: ready, play: play, enter: enter, watchViews: watchViews, bumpOnChange: bumpOnChange, fly: fly, bite: bite };
+})();
+
+/* ===== Mijn account ===== */
+PJM.ready(function () {
+  'use strict';
+  var root = document.querySelector('.acct-shell') || document.querySelector('main');
+  if (!root) return;
+
+  // Nieuwe weergave (aanmelden, inloggen, tegoed, bestellingen, stempelkaarten, profiel)
+  PJM.watchViews(root, function () {
+    var hs = [].map.call(root.querySelectorAll('h1, h2'), function (h) { return h.offsetParent ? h.textContent.trim() : ''; });
+    return hs.join('|');
+  }, function () {
+    PJM.enter(root, '.acct-chip, .acct-card, .acct-form > *, .acct-actions', 'h1');
+    var list = root.querySelector('.acct-benefit-list');
+    if (list) [].forEach.call(list.children, function (li, i) { li.style.setProperty('--pjm-i', i); });
+  });
+
+  // Saldo en bedragen springen als ze veranderen (bv. na opladen)
+  PJM.bumpOnChange('.acct-amount', root);
+
+  // Opladen: bolletje vliegt van de knop naar het saldo
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn || !/laad .*op|opladen/i.test(btn.textContent)) return;
+    PJM.fly(btn, root.querySelector('.acct-amount'));
+  }, true);
+});
+</script>
