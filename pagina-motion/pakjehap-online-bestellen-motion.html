@@ -41,9 +41,10 @@
   --pjm-back: cubic-bezier(.34, 1.56, .64, 1);
 }
 body { font-family: var(--body-type); -webkit-font-smoothing: antialiased; }
-main h1, main h2, dialog h2 { font-family: var(--heading); font-weight: 850; letter-spacing: -.035em; }
+/* !important alleen op het lettertype: sommige pagina's zetten Georgia met een sterkere selector */
+main h1, main h2, dialog h2 { font-family: var(--heading) !important; font-weight: 850 !important; letter-spacing: -.035em; }
 main h1 { line-height: 1; }
-main h3 { font-family: var(--heading); font-weight: 750; letter-spacing: -.02em; }
+main h3 { font-family: var(--heading) !important; font-weight: 750; letter-spacing: -.02em; }
 .brand span { font-family: "Nunito", system-ui, sans-serif; font-weight: 900; color: var(--ink); letter-spacing: -.02em; }
 .brand-domain { color: var(--pjm-plum); opacity: .7; }
 .customer-masthead a:not(.brand) { color: var(--ink); }
