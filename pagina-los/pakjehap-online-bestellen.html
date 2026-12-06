@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="nl-BE">
+<!--
+  PAKJEHAP · /online-bestellen/ (losse demopagina met motion)
+  - Volledige pagina in één bestand: open hem gewoon in je browser.
+  - Foto's en logo komen van pakjehap.com. Lettertypes van Google Fonts.
+  - Alles is demo: er wordt niets besteld of betaald. Betalen gebeurt online.
+  - De links tussen de drie pagina's werken ook als je ze los opent (bestanden in dezelfde map).
+  - Bij "minder beweging" (prefers-reduced-motion) staat de beweging uit.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24131f">
+<title>Pakjehap · Bestellen</title>
+<meta name="description" content="Kies een afhaalzaak in Brugge, stel je bestelling samen, kies je afhaaluur en betaal online.">
+<link rel="icon" href="https://pakjehap.com/web-assets/samen-aan-tafel/web-assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #24131f; --plum: #361729; --plum-2: #532140; --gold: #f3b856; --gold-2: #e0973e; --gold-soft: #fde7c2;
+  --cream: #fff4e9; --paper: #fff9f1; --sand: #f7ead8; --lilac: #f3e3ee; --muted: #6e5b67; --line: #ebdccb; --ok: #2f7a4b;
+  --out: cubic-bezier(0, 0, .3, 1); --std: cubic-bezier(.2, 0, .38, .9); --back: cubic-bezier(.34, 1.56, .64, 1);
+  --shell: min(75rem, calc(100% - clamp(2rem, 7vw, 6rem)));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; letter-spacing: -.035em; line-height: 1.02; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 850; }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 820; }
+h3 { font-size: 1.05rem; font-weight: 750; letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; border-radius: .45rem; }
+[tabindex="-1"]:focus { outline: none; }
+.shell { width: var(--shell); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1rem; background: var(--ink); color: var(--cream); border-radius: .6rem; }
+.skip:focus { top: 1rem; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.masthead { position: sticky; top: 0; z-index: 40; background: rgba(255, 249, 241, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: box-shadow .45s var(--out), border-color .45s; }
+.masthead.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -24px rgba(36, 19, 31, .6); }
+.masthead-inner { display: flex; align-items: center; gap: 1rem; min-height: 68px; }
+.brand { position: relative; display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; min-height: 44px; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; }
+.brand span { font: 900 1.3rem/1 "Nunito", system-ui, sans-serif; letter-spacing: -.02em; }
+.brand small { font: inherit; color: var(--plum-2); opacity: .7; }
+.nav { display: flex; gap: .2rem; margin-left: auto; }
+.nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; font-weight: 650; font-size: .93rem; text-decoration: none; }
+.nav a::after { content: ""; position: absolute; left: .7rem; right: .7rem; bottom: 9px; height: 2px; border-radius: 2px; background: var(--gold-2); transform: scaleX(0); transform-origin: left; transition: transform .2s var(--std); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Knoppen */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; padding: .6rem 1.1rem; border-radius: 999px; border: 1.5px solid transparent; background: transparent; cursor: pointer; font-weight: 720; font-size: .95rem; text-decoration: none; white-space: nowrap; transition: transform .18s var(--out), background-color .2s, box-shadow .2s, border-color .2s, color .2s, opacity .2s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 10px 22px -14px rgba(224, 151, 62, .9); }
+.btn-gold:hover:not(:disabled) { background: #f7c56f; }
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn-line { border-color: var(--line); background: #fff; }
+.btn-line:hover:not(:disabled) { border-color: var(--ink); }
+.btn-full { width: 100%; }
+.btn-sm { min-height: 40px; padding: .4rem .85rem; font-size: .88rem; }
+.link { background: none; border: 0; padding: .3rem 0; min-height: 44px; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold-2); }
+
+/* Kaarten en velden */
+.card { background: #fff; border: 1px solid var(--line); border-radius: 1.35rem; padding: clamp(1rem, 2.4vw, 1.5rem); }
+.card-gold { background: linear-gradient(160deg, #fdeccb, #f8dca3); border-color: #efd196; }
+.card-lilac { background: var(--lilac); border-color: #e7cfe0; }
+.field { display: grid; gap: .35rem; }
+.field label, .label { font-weight: 700; font-size: .9rem; }
+.input { width: 100%; min-height: 48px; padding: .6rem .8rem; border: 1.5px solid var(--line); border-radius: .8rem; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.input:focus { outline: none; border-color: var(--plum-2); box-shadow: 0 0 0 4px rgba(83, 33, 64, .12); }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { min-height: 42px; padding: .4rem .95rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; transition: background-color .25s var(--out), color .25s, border-color .25s, transform .2s var(--back); }
+.chip:hover { transform: translateY(-2px); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--plum-2); border-color: var(--plum-2); color: #fff; }
+.option { position: relative; display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: 1rem; background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s, transform .25s var(--out), box-shadow .25s var(--out); }
+.option:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -22px rgba(36, 19, 31, .6); }
+.option input { width: 18px; height: 18px; accent-color: var(--plum-2); flex: none; }
+.option:has(input:checked) { border-color: var(--plum-2); background: var(--lilac); animation: pick .4s var(--back); }
+.option:has(input:disabled) { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.option img { width: 48px; height: 48px; border-radius: .7rem; object-fit: cover; }
+.option b { display: block; }
+.option small { color: var(--muted); }
+@keyframes pick { 40% { transform: scale(1.03); } }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.total { padding-top: .8rem; border-top: 1px dashed #d8c6b2; font-weight: 800; }
+.total b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.note { font-size: .88rem; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 99px; background: var(--lilac); color: var(--plum-2); font-size: .78rem; font-weight: 800; }
+
+/* Toast en dialoog */
+.toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 90; max-width: 22rem; padding: .85rem 1.1rem; border-radius: 1rem; background: var(--ink); color: var(--cream); font-weight: 650; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .7); opacity: 0; transform: translateY(20px) scale(.96); transition: opacity .3s var(--out), transform .45s var(--back); pointer-events: none; }
+.toast.is-on { opacity: 1; transform: none; }
+dialog { width: min(30rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: 1.4rem; background: #fff; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(36, 19, 31, .6); }
+dialog::backdrop { background: rgba(36, 19, 31, .45); backdrop-filter: blur(3px); }
+.motion dialog[open] { animation: sheet .45s var(--back) both; }
+.motion dialog[open]::backdrop { animation: fade .3s ease both; }
+@keyframes sheet { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+@keyframes fade { from { opacity: 0; } }
+.dlg { padding: 1.3rem; display: grid; gap: 1rem; }
+.dlg-grip { width: 42px; height: 4px; border-radius: 4px; background: var(--line); margin: -.4rem auto 0; }
+.x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--sand); cursor: pointer; font-size: 1.2rem; }
+
+/* Motion */
+.motion .enter { animation: up .55s var(--out) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.motion .title-in { animation: titlein .7s var(--out) both; }
+.motion .bump { animation: bump .45s var(--back); }
+.motion .pop { animation: popin .5s var(--back) both; }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes titlein { from { opacity: 0; transform: translateY(.3em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
+@keyframes bump { 40% { transform: scale(1.14); } }
+@keyframes popin { from { opacity: 0; transform: translateY(-6px) scale(.94); } }
+.brand img.biting { animation: squash .9s both; }
+@keyframes squash { 0% { transform: scale(1); } 9% { transform: scale(.9) rotate(-5deg); } 15% { transform: scale(1.07) rotate(2deg); } 40% { transform: scale(.98) rotate(-1deg); } 100% { transform: none; } }
+.crumb { position: absolute; width: 5px; height: 5px; border-radius: 40%; background: var(--gold); pointer-events: none; z-index: 60; animation: crumb .7s var(--out) forwards; }
+@keyframes crumb { to { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; } }
+.fly { position: fixed; left: 0; top: 0; z-index: 99; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #fff, 0 8px 16px -6px rgba(36, 19, 31, .6); pointer-events: none; }
+
+/* Footer */
+.foot { margin-top: 4rem; padding: 1.6rem 0 6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+@media (max-width: 760px) {
+  .nav a { padding: 0 .45rem; font-size: .86rem; }
+  .brand small { display: none; }
+}
+@media (max-width: 520px) {
+  .nav a:not(:last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .fly, .crumb { display: none !important; }
+}
+
+/* ===== Deze pagina ===== */
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; margin-bottom: clamp(1.2rem, 3vw, 2.2rem); border-bottom: 1px solid var(--line); }
+.back { min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .92rem; background: none; border: 0; cursor: pointer; padding: 0; }
+.back::before { content: "←"; transition: transform .2s var(--back); }
+.back:hover::before { transform: translateX(-3px); }
+.head { margin-bottom: 1.6rem; }
+.head p { margin-top: .7rem; color: var(--muted); font-size: 1.05rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.aside { position: sticky; top: 86px; display: grid; gap: 1rem; }
+.narrow { width: min(38rem, 100%); margin-inline: auto; display: grid; gap: 1rem; }
+
+/* Zaken */
+.search { margin-bottom: 1rem; }
+.shops { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.shop { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 1.3rem; background: #fff; overflow: hidden; cursor: pointer; transition: transform .3s var(--out), box-shadow .3s var(--out); }
+.shop:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -28px rgba(36, 19, 31, .6); }
+.shop-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand); }
+.shop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--out); }
+.shop:hover .shop-img img { transform: scale(1.06); }
+.shop-arrow { position: absolute; top: .7rem; right: .7rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; font-weight: 800; transition: transform .25s var(--back); }
+.shop:hover .shop-arrow { transform: translateX(3px) rotate(-10deg); }
+.shop-body { padding: .9rem 1rem 1.1rem; }
+.shop-body b { display: block; font-size: 1.1rem; letter-spacing: -.02em; }
+.shop-body small { color: var(--muted); }
+.empty { padding: 2rem; text-align: center; color: var(--muted); }
+.discover { overflow: hidden; border-radius: 1.3rem; aspect-ratio: 4 / 3; background: var(--sand); }
+.discover img { width: 100%; height: 100%; object-fit: cover; }
+.motion .discover.enter img { animation: zoomin 1.4s var(--out) both; }
+@keyframes zoomin { from { transform: scale(1.1); } }
+
+/* Zaak */
+.banner { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 1.5rem; background: var(--lilac); margin-bottom: 1.4rem; }
+.banner-copy { padding: clamp(1.2rem, 3vw, 2.2rem); display: flex; flex-direction: column; justify-content: center; gap: .6rem; }
+.banner-copy small { font-weight: 700; color: var(--plum-2); }
+.banner-img { min-height: 14rem; overflow: hidden; }
+.banner-img img { width: 100%; height: 100%; object-fit: cover; }
+.motion .banner.enter .banner-img img { animation: zoomin 1.1s var(--out) both; }
+.menu-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; margin-bottom: 1rem; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+.product { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 1.3rem; background: #fff; overflow: hidden; transition: transform .3s var(--out), box-shadow .3s var(--out); }
+.product:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -28px rgba(36, 19, 31, .6); }
+.p-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
+.p-img img, .p-img .ph-fallback { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--out); }
+.product:hover .p-img img { transform: scale(1.05); }
+.ph-fallback { display: grid; place-items: center; background: linear-gradient(150deg, var(--gold-soft), var(--sand)); font: 900 3rem/1 "Nunito", sans-serif; color: var(--plum-2); }
+.p-body { padding: .9rem 1rem 1rem; display: grid; gap: .35rem; flex: 1; }
+.p-body p { color: var(--muted); font-size: .9rem; }
+.p-foot { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+.p-foot b { margin-right: auto; font-variant-numeric: tabular-nums; }
+.add { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--plum-2); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; transition: transform .2s var(--back), background-color .2s; }
+.add:hover { transform: scale(1.12) rotate(90deg); background: var(--ink); }
+
+/* Mandje */
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.line { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: .8rem; padding: .6rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; }
+.line img, .line .ph-fallback { width: 52px; height: 52px; border-radius: .7rem; object-fit: cover; font-size: 1.4rem; }
+.line small { display: block; color: var(--muted); font-size: .82rem; }
+.qty { display: inline-flex; align-items: center; gap: .2rem; padding: .2rem; border-radius: 99px; background: var(--sand); }
+.qty button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; cursor: pointer; font-weight: 800; }
+.qty output { min-width: 1.6rem; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mini .line { grid-template-columns: 40px 1fr auto; padding: .45rem; }
+.mini .line img, .mini .line .ph-fallback { width: 40px; height: 40px; font-size: 1.1rem; }
+.dock { display: grid; gap: .7rem; }
+
+/* Afhaaluur */
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .6rem; }
+.slots .option { flex-direction: column; align-items: flex-start; gap: .1rem; }
+.slots .option b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
+/* Bevestiging */
+.receipt { position: relative; overflow: hidden; padding: 1.4rem 1.5rem; border-radius: 1.4rem; background: var(--gold); }
+.receipt::after { content: ""; position: absolute; top: -38px; right: -38px; width: 88px; height: 88px; border-radius: 50%; background: var(--paper); transform: scale(1); }
+.motion .receipt.drop { animation: drop .7s var(--back) both; }
+.motion .receipt.drop::after { animation: hap .35s var(--back) .75s both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-24px) rotate(-1.5deg) scale(.96); } }
+@keyframes hap { from { transform: scale(0); } }
+.receipt small { font-weight: 650; }
+.receipt .time { display: block; font: 850 clamp(3.2rem, 9vw, 4.6rem)/1 "Inter", sans-serif; letter-spacing: -.05em; margin: .3rem 0 .6rem; font-variant-numeric: tabular-nums; }
+.receipt .row b { font-size: .95rem; }
+.status { padding: .25rem .7rem; border-radius: 99px; background: #fff; font-size: .8rem; font-weight: 800; }
+.timeline { list-style: none; margin: 0; padding: 0 .3rem; display: grid; gap: .55rem; }
+.timeline li { display: flex; align-items: center; gap: .7rem; color: var(--muted); }
+.timeline li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: #fff; transition: background-color .3s, border-color .3s; }
+.timeline li.done { color: var(--ink); font-weight: 750; }
+.timeline li.done::before { background: var(--gold); border-color: var(--gold-2); }
+.motion .timeline li { animation: up .45s var(--out) both; animation-delay: calc(.9s + var(--i, 0) * 120ms); }
+.code { font: 850 1.5rem/1 ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .06em; }
+
+/* Bestellingen */
+.orders { display: grid; gap: .7rem; }
+.order-row { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: center; }
+
+/* Tabbalk */
+.tabs { position: fixed; left: 50%; bottom: 1rem; z-index: 30; transform: translateX(-50%); display: flex; gap: .2rem; padding: .35rem; border-radius: 99px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 18px 40px -20px rgba(36, 19, 31, .55), 0 0 0 1px var(--line); }
+.tab { display: inline-flex; align-items: center; gap: .4rem; min-height: 46px; padding: .4rem 1.1rem; border: 0; border-radius: 99px; background: transparent; cursor: pointer; font-weight: 750; font-size: .9rem; transition: background-color .3s var(--out), color .3s; }
+.tab[aria-current="page"] { background: var(--lilac); color: var(--plum-2); }
+.tab-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--plum-2); color: #fff; font-size: .75rem; }
+
+/* Dialoog product */
+.dlg-img { aspect-ratio: 16 / 9; border-radius: 1rem; overflow: hidden; background: var(--sand); }
+.dlg-img img, .dlg-img .ph-fallback { width: 100%; height: 100%; object-fit: cover; }
+.checks { display: grid; gap: .45rem; }
+.checks .option { padding: .55rem .8rem; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .aside { position: static; }
+  .aside .discover { display: none; }
+}
+@media (max-width: 640px) {
+  .banner { grid-template-columns: 1fr; }
+  .banner-img { min-height: 10rem; order: -1; }
+  .tab { padding: .4rem .8rem; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#hoofdinhoud">Naar de inhoud</a>
+<header class="masthead">
+  <nav class="shell masthead-inner" aria-label="Hoofdnavigatie">
+    <a class="brand" href="/" data-local="#" aria-label="Pakjehap, startpagina"><img src="https://pakjehap.com/web-assets/samen-aan-tafel/web-assets/mark.png" alt="" width="36" height="36"><span>pakjehap<small>.com</small></span></a>
+    <div class="nav"><a href="/online-bestellen/" data-local="pakjehap-online-bestellen.html" aria-current="page">Bestellen</a><a href="/samen-bestellen/" data-local="pakjehap-samen-bestellen.html">Samen bestellen</a><a href="/account/" data-local="pakjehap-account.html">Mijn account</a></div>
+  </nav>
+</header>
+
+<main id="hoofdinhoud" class="shell">
+  <div class="top">
+    <a class="back" href="/" data-local="#" id="back">Terug naar Samen aan tafel</a>
+    <span class="badge">Besteldemo</span>
+  </div>
+  <div id="view" aria-live="polite"></div>
+  <p class="foot">De menu's, prijzen en betalingen in deze demo zijn fictief. Betalen gebeurt online.</p>
+</main>
+
+<nav class="tabs" aria-label="Bestellen">
+  <button class="tab" data-tab="shops" aria-current="page">Ontdek</button>
+  <button class="tab" data-tab="cart" id="cart-tab">Winkelmand <span class="tab-count" id="cart-count" hidden>0</span></button>
+  <button class="tab" data-tab="orders">Bestellingen</button>
+</nav>
+
+<dialog id="dlg-product" aria-labelledby="dp-title"></dialog>
+<dialog id="dlg-added" aria-labelledby="da-title"></dialog>
+
+<script>
+/* Gedeelde hulpjes: motion, geld, toast. */
+var PH = (function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) document.documentElement.classList.add('motion');
+  var IMG = 'https://pakjehap.com/web-assets/samen-aan-tafel/';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function euro(c) { return '€ ' + (c / 100).toFixed(2).replace('.', ','); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function play(el, cls, i) {
+    if (reduce || !el) return;
+    el.classList.remove(cls); if (i !== undefined) el.style.setProperty('--i', i);
+    void el.offsetWidth; el.classList.add(cls);
+    el.addEventListener('animationend', function d() { el.classList.remove(cls); el.removeEventListener('animationend', d); });
+  }
+  // Nieuwe weergave: titel en blokken schuiven één voor één binnen
+  function enter(root, sel) {
+    if (reduce || !root) return;
+    var t = $('h1', root); if (t) play(t, 'title-in');
+    $$(sel || '.enter-me', root).filter(function (b) { return b.offsetParent !== null; }).slice(0, 16)
+      .forEach(function (b, i) { play(b, 'enter', i + 1); });
+  }
+  function fly(from, to, done) {
+    if (reduce || !from || !to) { if (done) done(); return; }
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    var dot = document.createElement('span'); dot.className = 'fly'; document.body.appendChild(dot);
+    var lift = Math.min(170, Math.abs(x1 - x0) * .35 + 60), fr = [];
+    for (var k = 0; k <= 14; k++) { var t = k / 14; fr.push({ transform: 'translate(' + (x0 + (x1 - x0) * t) + 'px,' + (y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * lift) + 'px) scale(' + (1 - .45 * t) + ')' }); }
+    dot.animate(fr, { duration: 640, easing: 'cubic-bezier(.45,0,.3,1)' }).onfinish = function () { dot.remove(); if (done) done(); };
+  }
+  function crumbs(x, y, n, spread) {
+    if (reduce) return;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('span'); c.className = 'crumb'; c.style.position = 'fixed';
+      c.style.left = x + 'px'; c.style.top = y + 'px';
+      c.style.width = c.style.height = (4 + Math.random() * 5).toFixed(1) + 'px';
+      var a = (-70 + Math.random() * 150) * Math.PI / 180, d = (spread || 60) * (.5 + Math.random());
+      c.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+      c.style.setProperty('--dy', (Math.sin(a) * d + 50).toFixed(1) + 'px');
+      document.body.appendChild(c); setTimeout(c.remove.bind(c), 800);
+    }
+  }
+  function bite(img) {
+    if (reduce || !img) return;
+    img.classList.add('biting');
+    var r = img.getBoundingClientRect();
+    setTimeout(function () { crumbs(r.left + r.width * .7, r.top + r.height * .3, 6, 24); }, 90);
+    setTimeout(function () { img.classList.remove('biting'); }, 950);
+  }
+  var toastT;
+  function toast(msg) {
+    var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('is-on'); clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
+  }
+  // Los geopend (file://): links tussen de drie pagina's wijzen naar de bestanden ernaast
+  document.addEventListener('click', function (e) {
+    if (location.protocol !== 'file:') return;
+    var a = e.target.closest('a[data-local]'); if (!a || a.dataset.go) return;
+    e.preventDefault(); if (a.dataset.local !== '#') location.href = a.dataset.local;
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    var head = $('.masthead');
+    if (head) { var on = function () { head.classList.toggle('is-scrolled', scrollY > 8); }; addEventListener('scroll', on, { passive: true }); on(); }
+    setTimeout(function () { bite($('.masthead .brand img')); }, 500);
+  });
+  return { reduce: reduce, IMG: IMG, $: $, $$: $$, euro: euro, esc: esc, play: play, enter: enter, fly: fly, crumbs: crumbs, bite: bite, toast: toast };
+})();
+
+/* Demomenu's zoals op pakjehap.com (zaken, gerechten, prijzen in cent, afhaaluren). */
+var SHOPS = [
+  { id: 'broodjes', name: 'De Broodbar', kind: 'Broodjeszaak', img: 'demo-broodje', loc: 'Brugge · Demomenu',
+    desc: 'Vers belegde broodjes, ook met veggie beleg.', pickup: 'Meld je aan de afhaalbalie met je afhaalnaam en bestelcode.',
+    slots: ['12:00', '12:15', '12:30', '12:45'], full: ['12:15'],
+    products: [
+      { id: 'club', name: 'Club deluxe', desc: 'Kaas, ham, ei en frisse groentjes', cat: 'Klassiekers', img: 'demo-broodje', price: 690, extras: [['Extra kaas', 90], ['Extra ei', 70]], omit: ['Zonder tomaat', 'Zonder ei', 'Zonder kaas'], allergens: 'Tarwe (gluten), melk, ei' },
+      { id: 'kip', name: 'Kip krokant', desc: 'Krokante kip, sla en huisdressing', cat: 'Klassiekers', img: 'demo-kip', price: 740, extras: [['Extra kip', 180], ['Extra sla', 50]], omit: ['Zonder sla', 'Zonder huisdressing'], allergens: 'Tarwe (gluten), ei, mosterd' },
+      { id: 'veggie', name: 'Groene hummus', desc: 'Hummus, komkommer en gegrilde groenten', cat: 'Veggie', img: 'demo-veggie', price: 650, extras: [['Extra hummus', 90], ['Extra gegrilde groenten', 110]], omit: ['Zonder komkommer'], allergens: 'Tarwe (gluten), sesam' }
+    ] },
+  { id: 'pizza', name: 'Pizzeria Oliva', kind: 'Pizzeria', img: 'demo-pizza', loc: 'Brugge · Demomenu',
+    desc: 'Pizza uit de oven en bijgerechten om te delen.', pickup: 'Haal je bestelling binnen af aan de pizzatoog. Hou je bestelcode bij de hand.',
+    slots: ['17:45', '18:00', '18:15', '18:30'], full: ['18:00'],
+    products: [
+      { id: 'margherita', name: 'Margherita', desc: 'Tomatensaus, mozzarella en basilicum', cat: 'Pizza', img: 'demo-pizza', price: 1120, extras: [['Extra mozzarella', 150], ['Olijven', 110]], omit: ['Zonder basilicum', 'Zonder mozzarella'], allergens: 'Tarwe (gluten), melk' },
+      { id: 'olijven', name: 'Olijven met kruiden', desc: 'Groene olijven met citroen en oregano', cat: 'Sides', img: '', price: 370, extras: [['Extra olijven', 120]], omit: ['Zonder oregano', 'Zonder citroen'], allergens: '' }
+    ] },
+  { id: 'frituur', name: 'Frituur Goud', kind: 'Frituur', img: 'demo-friet', loc: 'Brugge · Demomenu',
+    desc: 'Verse frietjes en huisburgers.', pickup: 'Geef je afhaalnaam en bestelcode door aan de balie voor online bestellingen.',
+    slots: ['17:30', '17:45', '18:00', '18:15'], full: ['17:45'],
+    products: [
+      { id: 'burger', name: 'Huisburger', desc: 'Burger met cheddar, sla en huisdressing', cat: 'Burgers', img: 'demo-burger', price: 825, extras: [['Extra cheddar', 100], ['Extra burger', 250]], omit: ['Zonder cheddar', 'Zonder sla', 'Zonder huisdressing'], allergens: 'Tarwe (gluten), melk, ei, mosterd' },
+      { id: 'friet', name: 'Verse frietjes', desc: 'Goudbruin gebakken met een snufje zout', cat: 'Frieten', img: 'demo-friet', price: 360, extras: [['Ketchup', 80], ['Grote portie', 130]], omit: ['Zonder zout'], allergens: '' }
+    ] }
+];
+function imgUrl(name) { return name ? PH.IMG + 'redesign-assets/' + name + '.webp' : ''; }
+function shopById(id) { return SHOPS.filter(function (s) { return s.id === id; })[0]; }
+// Foto of, als die er niet is, een warm vlak met de beginletter
+function photo(name, alt, cls) {
+  return name ? '<img class="' + (cls || '') + '" src="' + imgUrl(name) + '" alt="' + PH.esc(alt || '') + '" loading="lazy">'
+    : '<span class="' + (cls || '') + ' ph-fallback" aria-hidden="true">' + PH.esc((alt || '?').charAt(0)) + '</span>';
+}
+
+</script>
+<script>
+
+(function () {
+  'use strict';
+  var $ = PH.$, $$ = PH.$$, euro = PH.euro, esc = PH.esc;
+  var S = { view: 'shops', shop: null, filter: 'Alles', q: '', cart: [], day: 'Vandaag', slot: null, who: null,
+            details: { name: '', email: '', phone: '', note: '' }, orders: [], last: null };
+  var view = $('#view');
+
+  function shop() { return shopById(S.shop); }
+  function count() { return S.cart.reduce(function (n, l) { return n + l.qty; }, 0); }
+  function lineTotal(l) { return (l.p.price + l.extras.reduce(function (s, e) { return s + e[1]; }, 0)) * l.qty; }
+  function total() { return S.cart.reduce(function (s, l) { return s + lineTotal(l); }, 0); }
+
+  function go(v, opts) {
+    S.view = v; render();
+    if (!opts || !opts.keep) window.scrollTo({ top: 0, behavior: PH.reduce ? 'auto' : 'smooth' });
+  }
+
+  function render() {
+    var html = ({ shops: vShops, shop: vShop, cart: vCart, slot: vSlot, who: vWho, details: vDetails, review: vReview, pay: vPay, receipt: vReceipt, orders: vOrders })[S.view]();
+    view.innerHTML = html;
+    bind();
+    $$('.tab').forEach(function (t) {
+      var on = t.dataset.tab === S.view || (t.dataset.tab === 'shops' && S.view === 'shop') || (t.dataset.tab === 'cart' && /^(cart|slot|who|details|review|pay)$/.test(S.view)) || (t.dataset.tab === 'orders' && /^(orders|receipt)$/.test(S.view));
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    var back = $('#back');
+    var backs = { shops: ['Terug naar Samen aan tafel', null], shop: ['Terug naar afhaalzaken', 'shops'], cart: ['Verder kiezen', 'shop'], slot: ['Terug naar winkelmand', 'cart'], who: ['Terug naar afhaalmoment', 'slot'], details: ['Terug', 'who'], review: ['Terug naar afhaalgegevens', 'details'], pay: ['Terug naar besteloverzicht', 'review'], receipt: ['Terug naar bestellingen', 'orders'], orders: ['Terug naar afhaalzaken', 'shops'] }[S.view];
+    back.textContent = backs[0]; back.dataset.go = backs[1] || '';
+    PH.enter(view, '.enter-me');
+    var h = $('h1', view); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    if (S.view === 'receipt') receiptMotion();
+  }
+
+  /* ---------- Weergaven ---------- */
+  function vShops() {
+    var q = S.q.toLowerCase();
+    var list = SHOPS.filter(function (s) { return !q || (s.name + ' ' + s.kind + ' ' + s.products.map(function (p) { return p.name; }).join(' ')).toLowerCase().indexOf(q) > -1; });
+    return '<header class="head"><h1>Kies je afhaalzaak</h1><p>Kies een zaak in Brugge en bekijk het voorbeeldmenu.</p></header>' +
+      '<div class="grid"><div>' +
+      '<div class="search enter-me"><label class="sr" for="q">Zoek een zaak of gerecht</label><input class="input" id="q" type="search" placeholder="Zoek een zaak of gerecht" value="' + esc(S.q) + '"></div>' +
+      '<div class="shops">' + list.map(function (s) {
+        return '<button class="shop enter-me" data-shop="' + s.id + '"><span class="shop-img">' + photo(s.img, '') + '<span class="shop-arrow" aria-hidden="true">→</span></span>' +
+          '<span class="shop-body"><b>' + esc(s.name) + '</b><small>' + esc(s.kind) + ' · Brugge</small></span></button>';
+      }).join('') + '</div>' + (list.length ? '' : '<p class="empty">Geen zaak of gerecht gevonden.</p>') +
+      '</div><aside class="aside"><div class="discover enter-me">' + photo('cover-bestellen', '') + '</div>' +
+      '<div class="card enter-me"><h2>Afhalen zoals in de app</h2><p class="muted" style="margin:.6rem 0 1rem">Bestel als gast of met een account. Met Pakjetegoed kun je betalen en stempels sparen.</p>' +
+      '<a class="btn btn-line btn-full" href="/account/" data-local="pakjehap-account.html">Mijn account</a></div></aside></div>';
+  }
+
+  function vShop() {
+    var s = shop(), cats = ['Alles'].concat(s.products.map(function (p) { return p.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    var prods = s.products.filter(function (p) { return S.filter === 'Alles' || p.cat === S.filter; });
+    return '<section class="banner enter-me"><div class="banner-copy"><small>' + esc(s.kind + ' · ' + s.loc) + '</small><h1>' + esc(s.name) + '</h1><p class="muted">' + esc(s.desc) + '</p></div>' +
+      '<div class="banner-img">' + photo(s.img, '') + '</div></section>' +
+      '<div class="grid"><div>' +
+      '<div class="menu-tools enter-me"><div class="chips" role="group" aria-label="Filter">' + cats.map(function (c) { return '<button class="chip" data-filter="' + esc(c) + '" aria-pressed="' + (c === S.filter) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+      '<a class="btn btn-line btn-sm" href="/samen-bestellen/" data-local="pakjehap-samen-bestellen.html">Samen bestellen bij deze zaak</a></div>' +
+      '<div class="products">' + prods.map(function (p) {
+        return '<article class="product enter-me"><div class="p-img">' + photo(p.img, p.name) + '</div><div class="p-body"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+          '<div class="p-foot"><b>' + euro(p.price) + '</b><button class="btn btn-line btn-sm" data-details="' + p.id + '">Details</button>' +
+          '<button class="add" data-add="' + p.id + '" aria-label="Voeg ' + esc(p.name) + ' toe">+</button></div></div></article>';
+      }).join('') + '</div></div>' +
+      '<aside class="aside">' + cartCard(true) + '</aside></div>';
+  }
+
+  function cartCard(mini) {
+    return '<div class="card enter-me" id="cart-card"><h2>Winkelmand</h2>' +
+      (S.cart.length ? '<ul class="lines mini" style="margin:.9rem 0">' + S.cart.map(function (l) {
+        return '<li class="line">' + photo(l.p.img, l.p.name) + '<span>' + l.qty + ' × ' + esc(l.p.name) + '</span><b>' + euro(lineTotal(l)) + '</b></li>';
+      }).join('') + '</ul>' : '<p class="muted" style="margin:.6rem 0 1rem">Je mandje is nog leeg.</p>') +
+      '<div class="row total"><span>Totaal</span><b class="js-total">' + euro(total()) + '</b></div>' +
+      '<button class="btn btn-gold btn-full" style="margin-top:.9rem" data-go="cart"' + (S.cart.length ? '' : ' disabled') + '>Bekijk winkelmand</button></div>';
+  }
+
+  function vCart() {
+    if (!S.cart.length) return '<header class="head"><h1>Winkelmand</h1><p>Je mandje is nog leeg.</p></header><div class="narrow"><button class="btn btn-gold enter-me" data-go="shops">Kies een afhaalzaak</button></div>';
+    return '<header class="head"><h1>Winkelmand</h1><p>' + esc(shop().name) + ' · ' + count() + ' artikel' + (count() > 1 ? 'en' : '') + '</p></header>' +
+      '<div class="narrow"><ul class="lines">' + S.cart.map(function (l, i) {
+        return '<li class="line enter-me">' + photo(l.p.img, l.p.name) + '<span><b>' + esc(l.p.name) + '</b><small>' + esc(l.extras.map(function (e) { return e[0]; }).concat(l.omit).join(' · ') || 'Zoals op de kaart') + '</small><small>' + euro(lineTotal(l)) + '</small></span>' +
+          '<span class="qty"><button data-dec="' + i + '" aria-label="Eén minder">−</button><output>' + l.qty + '</output><button data-inc="' + i + '" aria-label="Eén meer">+</button></span></li>';
+      }).join('') + '</ul>' +
+      '<div class="dock enter-me"><div class="row total"><span>Totaal</span><b class="js-total">' + euro(total()) + '</b></div><button class="btn btn-gold btn-full" data-go="slot">Kies afhaalmoment</button></div></div>';
+  }
+
+  function vSlot() {
+    var s = shop();
+    return '<header class="head"><h1>Kies afhaalmoment</h1><p>Wanneer kom je je bestelling ophalen bij ' + esc(s.name) + '?</p></header>' +
+      '<div class="narrow"><div class="chips enter-me">' + ['Vandaag', 'Morgen'].map(function (d) { return '<button class="chip" data-day="' + d + '" aria-pressed="' + (S.day === d) + '">' + d + '</button>'; }).join('') + '</div>' +
+      '<fieldset class="card enter-me" style="margin:0"><legend class="label" style="padding:0 .3rem">' + S.day + ' afhalen</legend><div class="slots">' + s.slots.map(function (t) {
+        var full = s.full.indexOf(t) > -1 && S.day === 'Vandaag';
+        return '<label class="option"><input type="radio" name="slot" value="' + t + '"' + (full ? ' disabled' : '') + (S.slot === t ? ' checked' : '') + '><b>' + t + '</b><small>' + (full ? 'Volzet' : 'Beschikbaar') + '</small></label>';
+      }).join('') + '</div></fieldset>' +
+      '<p class="note enter-me">Je bestelling ligt klaar op het uur dat je kiest.</p>' +
+      '<div class="dock enter-me"><div class="row total"><span>Totaal</span><b>' + euro(total()) + '</b></div><button class="btn btn-gold btn-full" data-go="who"' + (S.slot ? '' : ' disabled') + ' id="slot-next">Verder</button></div></div>';
+  }
+
+  function vWho() {
+    return '<header class="head"><h1>Hoe wil je bestellen?</h1><p>Met een account betaal je ook met Pakjetegoed en spaar je stempels.</p></header>' +
+      '<div class="narrow"><div class="card card-lilac enter-me"><h2>Met een account</h2><p class="muted" style="margin:.5rem 0 1rem">Bekijk je bestellingen terug en spaar stempels per zaak.</p><a class="btn btn-dark btn-full" href="/account/" data-local="pakjehap-account.html">Inloggen of demoaccount maken</a></div>' +
+      '<button class="btn btn-line btn-full enter-me" data-guest>Verder als gast</button></div>';
+  }
+
+  function vDetails() {
+    var d = S.details;
+    var f = function (id, label, type, val, ph) { return '<div class="field enter-me"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" type="' + type + '" value="' + esc(val) + '" placeholder="' + ph + '"></div>'; };
+    return '<header class="head"><h1>Afhaalgegevens</h1><p>Zo weet de zaak voor wie de bestelling is.</p></header>' +
+      '<form class="narrow" id="details-form" novalidate><div class="card" style="display:grid;gap:.9rem">' +
+      f('d-name', 'Afhaalnaam', 'text', d.name, 'Bijvoorbeeld Alex') + f('d-email', 'E-mailadres', 'email', d.email, 'alex@example.com') + f('d-phone', 'Telefoon', 'tel', d.phone, '0470 12 34 56') +
+      '<div class="field enter-me"><label for="d-note">Opmerking voor de zaak (optioneel)</label><textarea class="input" id="d-note" rows="2">' + esc(d.note) + '</textarea></div>' +
+      '<button type="button" class="link enter-me" data-sample style="justify-self:start">Gebruik voorbeeldgegevens</button></div>' +
+      '<p class="note" id="d-error" role="alert"></p>' +
+      '<div class="dock enter-me"><div class="row total"><span>Totaal</span><b>' + euro(total()) + '</b></div><button class="btn btn-gold btn-full" type="submit">Naar besteloverzicht</button></div></form>';
+  }
+
+  function vReview() {
+    var s = shop(), d = S.details;
+    return '<header class="head"><h1>Besteloverzicht</h1><p>Kijk alles nog even na.</p></header><div class="narrow">' +
+      '<div class="card card-gold enter-me"><div class="row"><span><small>' + S.day + ' afhalen</small><br><b style="font-size:1.6rem">' + S.slot + '</b><br><span class="muted">' + esc(s.name) + '</span></span><button class="link" data-go="slot">Wijzig uur</button></div></div>' +
+      '<div class="card enter-me"><div class="row" style="margin-bottom:.7rem"><h2>Je mandje</h2><button class="link" data-go="cart">Wijzig mandje</button></div><ul class="lines mini">' + S.cart.map(function (l) {
+        return '<li class="line">' + photo(l.p.img, l.p.name) + '<span>' + l.qty + ' × ' + esc(l.p.name) + '</span><b>' + euro(lineTotal(l)) + '</b></li>'; }).join('') + '</ul></div>' +
+      '<div class="card enter-me"><div class="row"><span><b>' + esc(d.name) + '</b><br><span class="muted">' + esc(d.email) + ' · ' + esc(d.phone) + '</span></span><button class="link" data-go="details">Wijzig</button></div></div>' +
+      '<p class="note enter-me">' + esc(s.pickup) + '</p>' +
+      '<div class="dock enter-me"><div class="row total"><span>Totaal</span><b>' + euro(total()) + '</b></div><button class="btn btn-gold btn-full" data-go="pay">Naar betaalwijze</button></div></div>';
+  }
+
+  function vPay() {
+    return '<header class="head"><h1>Betalen</h1><p>Je betaalt online. Aan de toonbank hoef je niets meer te doen.</p></header><div class="narrow">' +
+      '<fieldset class="card enter-me" style="margin:0;display:grid;gap:.6rem"><legend class="label" style="padding:0 .3rem">Betaalwijze</legend>' +
+      [['Bancontact', 'Betaal met je bankapp'], ['Apple Pay', 'Betaal met Face ID of Touch ID'], ['Kaart', 'Visa of Mastercard']].map(function (m, i) {
+        return '<label class="option"><input type="radio" name="pay" value="' + m[0] + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + m[0] + '</b><small>' + m[1] + ' · demo</small></span></label>'; }).join('') +
+      '</fieldset><p class="note enter-me">Online betalen verloopt via Mollie. In deze demo wordt niets aangerekend.</p>' +
+      '<div class="dock enter-me"><div class="row total"><span>Totaal</span><b>' + euro(total()) + '</b></div><button class="btn btn-gold btn-full" data-confirm>Bevestig demobestelling</button></div></div>';
+  }
+
+  function vReceipt() {
+    var o = S.last;
+    return '<header class="head"><h1>Bestelling ontvangen</h1><p>Dit is je demobestelling.</p></header><div class="narrow">' +
+      '<div class="receipt"><small>' + o.day + ' afhalen</small><span class="time">' + o.slot + '</span><div class="row"><b>' + esc(o.shop) + '</b><span class="status">' + o.stages[o.stage] + '</span></div></div>' +
+      '<ol class="timeline">' + o.stages.map(function (st, i) { return '<li class="' + (i <= o.stage ? 'done' : '') + '" style="--i:' + i + '">' + st + '</li>'; }).join('') + '</ol>' +
+      '<div class="card enter-me"><small class="muted">Afhalen op naam van</small><p style="font-size:1.3rem;font-weight:800;margin:.2rem 0 .5rem">' + esc(o.name) + '</p><p class="note">' + esc(o.pickup) + '</p></div>' +
+      '<div class="card enter-me"><ul class="lines mini">' + o.lines.map(function (l) { return '<li class="line">' + photo(l.img, l.name) + '<span>' + l.qty + ' × ' + esc(l.name) + '</span><b>' + euro(l.sum) + '</b></li>'; }).join('') + '</ul>' +
+      '<p class="note" style="margin:.8rem 0">' + esc(o.pay) + ' · online · demo</p><div class="row total"><span>Totaal</span><b>' + euro(o.total) + '</b></div></div>' +
+      '<div class="card enter-me"><small class="muted">Afhaalcode</small><div class="row" style="margin-top:.3rem"><span class="code">' + o.code + '</span><button class="btn btn-line btn-sm" data-copy="' + o.code + '">Kopieer code</button></div></div>' +
+      '<button class="btn btn-line enter-me" data-next>Toon volgende demostatus</button></div>';
+  }
+
+  function vOrders() {
+    return '<header class="head"><h1>Bestellingen</h1><p>' + (S.orders.length ? 'Je demobestellingen in deze sessie.' : 'Je hebt nog geen bestellingen.') + '</p></header><div class="narrow orders">' +
+      (S.orders.length ? S.orders.map(function (o, i) {
+        return '<button class="card order-row enter-me" data-order="' + i + '" style="text-align:left;cursor:pointer"><b>' + esc(o.shop) + '</b><span class="status" style="background:var(--gold-soft)">' + o.stages[o.stage] + '</span><span class="muted">' + o.day + ' · ' + o.slot + ' · ' + o.code + '</span><b>' + euro(o.total) + '</b></button>';
+      }).join('') : '<button class="btn btn-gold enter-me" data-go="shops">Kies een afhaalzaak</button>') + '</div>';
+  }
+
+  /* ---------- Interactie ---------- */
+  function bind() {
+    var q = $('#q', view);
+    if (q) q.addEventListener('input', function () {
+      S.q = q.value; var pos = q.selectionStart; render(); var n = $('#q'); n.focus(); n.setSelectionRange(pos, pos);
+    });
+    var form = $('#details-form', view);
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      S.details = { name: $('#d-name').value.trim(), email: $('#d-email').value.trim(), phone: $('#d-phone').value.trim(), note: $('#d-note').value.trim() };
+      if (!S.details.name || !/.+@.+\..+/.test(S.details.email)) { $('#d-error').textContent = 'Vul een afhaalnaam en een geldig e-mailadres in.'; PH.play($('#d-error'), 'bump'); return; }
+      go('review');
+    });
+    $$('input[name="slot"]', view).forEach(function (r) { r.addEventListener('change', function () { S.slot = r.value; $('#slot-next').disabled = false; }); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a'); if (!t) return;
+    var d = t.dataset;
+    if (t.id === 'back') { if (d.go) { e.preventDefault(); go(d.go); } return; }
+    if (d.tab) { go(d.tab === 'cart' && S.cart.length && !S.shop ? 'cart' : d.tab); return; }
+    if (d.shop) { S.shop = d.shop; S.filter = 'Alles'; go('shop'); return; }
+    if (d.filter) { S.filter = d.filter; go('shop', { keep: true }); return; }
+    if (d.go !== undefined && d.go !== '' && !t.matches('a')) { go(d.go); return; }
+    if (d.add) { addToCart(d.add, [], [], 1, t); return; }
+    if (d.details) { openProduct(d.details); return; }
+    if (d.inc || d.dec) {
+      var i = +(d.inc || d.dec), l = S.cart[i];
+      l.qty += d.inc ? 1 : -1; if (l.qty < 1) S.cart.splice(i, 1);
+      updateCount(); go('cart', { keep: true }); return;
+    }
+    if (d.day) { S.day = d.day; S.slot = null; go('slot', { keep: true }); return; }
+    if (t.hasAttribute('data-guest')) { S.who = 'gast'; go('details'); return; }
+    if (t.hasAttribute('data-sample')) { $('#d-name').value = 'Alex'; $('#d-email').value = 'alex@example.com'; $('#d-phone').value = '0470 12 34 56'; $$('#details-form .input').forEach(function (i, k) { PH.play(i.parentNode, 'bump'); }); return; }
+    if (t.hasAttribute('data-confirm')) { confirmOrder(); return; }
+    if (d.copy) { if (navigator.clipboard) navigator.clipboard.writeText(d.copy).catch(function () {}); PH.toast('Afhaalcode gekopieerd.'); PH.play(t, 'bump'); return; }
+    if (t.hasAttribute('data-next')) { var o = S.last; if (o.stage < o.stages.length - 1) { o.stage++; render(); PH.toast('Status: ' + o.stages[o.stage]); } return; }
+    if (d.order !== undefined) { S.last = S.orders[+d.order]; go('receipt'); return; }
+  });
+
+  function updateCount() {
+    var c = $('#cart-count'), n = count();
+    c.hidden = !n; if (c.textContent !== String(n)) { c.textContent = n; PH.play(c, 'bump'); }
+  }
+
+  function addToCart(id, extras, omit, qty, from) {
+    var p = shop().products.filter(function (x) { return x.id === id; })[0];
+    var key = id + '|' + extras.map(function (e) { return e[0]; }).join() + '|' + omit.join();
+    var l = S.cart.filter(function (x) { return x.key === key; })[0];
+    if (l) l.qty += qty; else S.cart.push({ key: key, p: p, extras: extras, omit: omit, qty: qty });
+    var target = window.innerWidth > 900 ? $('#cart-card') : $('#cart-tab');
+    PH.fly(from, target || $('#cart-tab'), function () {
+      updateCount();
+      var card = $('#cart-card'); if (card) { card.outerHTML = cartCard(true); PH.play($('#cart-card'), 'bump'); }
+      showAdded(p, qty);
+    });
+  }
+
+  function showAdded(p, qty) {
+    var dlg = $('#dlg-added');
+    dlg.innerHTML = '<div class="dlg"><div class="dlg-grip"></div><div class="row"><h2 id="da-title">Toegevoegd aan je mandje</h2><button class="x" data-close aria-label="Sluiten">×</button></div>' +
+      '<div class="line" style="border:0;padding:0">' + photo(p.img, p.name) + '<span>' + qty + ' × ' + esc(p.name) + '</span><b>' + euro(p.price * qty) + '</b></div>' +
+      '<div class="row total"><span>Je winkelmand · ' + count() + ' artikel' + (count() > 1 ? 'en' : '') + '</span><b>' + euro(total()) + '</b></div>' +
+      '<button class="btn btn-gold btn-full" data-close data-then="cart">Naar winkelmand</button><button class="btn btn-line btn-full" data-close>Verder kiezen</button></div>';
+    dlg.showModal();
+  }
+
+  function openProduct(id) {
+    var p = shop().products.filter(function (x) { return x.id === id; })[0], dlg = $('#dlg-product');
+    dlg.innerHTML = '<form class="dlg" method="dialog" id="pform"><div class="row"><h2 id="dp-title">' + esc(p.name) + '</h2><button type="button" class="x" data-close aria-label="Sluiten">×</button></div>' +
+      '<div class="dlg-img">' + photo(p.img, p.name) + '</div><p class="muted">' + esc(p.desc) + '</p>' +
+      '<fieldset class="checks" style="border:0;padding:0;margin:0"><legend class="label">Extra</legend>' + p.extras.map(function (x, i) { return '<label class="option"><input type="checkbox" name="ex" value="' + i + '"><span style="flex:1">' + esc(x[0]) + '</span><small>+ ' + euro(x[1]) + '</small></label>'; }).join('') + '</fieldset>' +
+      '<fieldset class="checks" style="border:0;padding:0;margin:0"><legend class="label">Aanpassen</legend>' + p.omit.map(function (x) { return '<label class="option"><input type="checkbox" name="om" value="' + esc(x) + '"><span>' + esc(x) + '</span></label>'; }).join('') + '</fieldset>' +
+      (p.allergens ? '<p class="note">Allergenen: ' + esc(p.allergens) + '</p>' : '') +
+      '<button type="button" class="btn btn-gold btn-full" id="p-add">Voeg toe · <span id="p-price">' + euro(p.price) + '</span></button></form>';
+    dlg.showModal();
+    var upd = function () {
+      var ex = $$('input[name="ex"]:checked', dlg).map(function (c) { return p.extras[+c.value]; });
+      var pr = $('#p-price'); pr.textContent = euro(p.price + ex.reduce(function (s, e) { return s + e[1]; }, 0)); PH.play(pr, 'bump');
+    };
+    $$('input[name="ex"]', dlg).forEach(function (c) { c.addEventListener('change', upd); });
+    $('#p-add').addEventListener('click', function () {
+      var ex = $$('input[name="ex"]:checked', dlg).map(function (c) { return p.extras[+c.value]; });
+      var om = $$('input[name="om"]:checked', dlg).map(function (c) { return c.value; });
+      var btn = this; dlg.close();
+      addToCart(p.id, ex, om, 1, $('[data-add="' + p.id + '"]') || btn);
+    });
+  }
+
+  $$('dialog').forEach(function (dlg) {
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) { dlg.close(); return; }
+      var c = e.target.closest('[data-close]'); if (!c) return;
+      var then = c.dataset.then; dlg.close(); if (then) go(then);
+    });
+  });
+
+  function confirmOrder() {
+    var s = shop(), method = ($('input[name="pay"]:checked') || {}).value || 'Bancontact';
+    var code = 'PH-' + Math.random().toString(16).slice(2, 8).toUpperCase();
+    var o = { shop: s.name, day: S.day, slot: S.slot, name: S.details.name, pickup: s.pickup, pay: method, code: code, total: total(), stage: 0,
+      stages: ['Ontvangen', 'In bereiding', 'Klaar om af te halen', 'Afgehaald'],
+      lines: S.cart.map(function (l) { return { img: l.p.img, name: l.p.name, qty: l.qty, sum: lineTotal(l) }; }) };
+    S.orders.unshift(o); S.last = o; S.cart = []; S.slot = null; updateCount();
+    go('receipt');
+  }
+
+  function receiptMotion() {
+    var r = $('.receipt', view); if (!r || PH.reduce) return;
+    r.classList.add('drop');
+    setTimeout(function () { var b = r.getBoundingClientRect(); PH.crumbs(b.right - 20, b.top + 20, 12, 80); }, 760);
+  }
+
+  render();
+})();
+
+</script>
+</body>
+</html>
